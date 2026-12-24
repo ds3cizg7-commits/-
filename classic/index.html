@@ -114,6 +114,16 @@ body{
 /* ---------- home ---------- */
 .hero{ text-align:center; padding-top:6px; }
 .hero-art{ display:block; width:100%; max-width:360px; margin:0 auto 2px; }
+.eyebrow{
+  margin:6px 0 2px;
+  font-family:var(--serif);
+  font-size:14.5px;
+  font-weight:600;
+  letter-spacing:.5px;
+  line-height:1.4;
+  color:var(--gold);
+  opacity:.92;
+}
 .title{
   font-family:var(--serif);
   font-weight:800;
@@ -626,6 +636,7 @@ body{
           </g>
         </g>
       </svg>
+      <p class="eyebrow">왕암동 척척박사 김무섭이 전하는</p>
       <h1 class="title">클래식 한 소절 퀴즈</h1>
       <p class="subtitle">6초만 듣고 작곡가와 곡명을 맞혀 보세요! · 한 라운드 5곡</p>
     </div>
@@ -948,6 +959,7 @@ body{
 
   // Sample-size confidence tiers (by total tracks answered).
   var CONF_TIERS = [
+    { min: 100, pct: 99, label: '마스터 표본' },
     { min: 50, pct: 95, label: '거의 정밀' },
     { min: 30, pct: 90, label: '상당히 정확' },
     { min: 20, pct: 75, label: '꽤 믿을 만함' },
@@ -1794,7 +1806,7 @@ body{
     startBtn.disabled = true;
     startBtn.querySelector('.sub').textContent = '곡 목록 불러오는 중…';
     $('#load-error').hidden = true;
-    fetch('./tracks.json', { cache: 'no-store' }).then(function (res) {
+    fetch('./tracks.json?t=' + Date.now(), { cache: 'no-store' }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     }).then(function (data) {
@@ -1827,7 +1839,7 @@ body{
     if (!lastResult) return '';
     var s = lastResult.sum, e = lastResult.entry;
     return [
-      '🎼 클래식 한 소절 퀴즈',
+      '🎼 왕암동 척척박사 김무섭이 전하는 클래식 퀴즈',
       s.label.headline,
       lastResult.remark,
       '이번 라운드: ' + e.correct + '/' + e.total + ' 정답 · 다시 듣기 ' + e.replays + '회 (−' + (e.replays * C.REPLAY_PENALTY) + '%p) · ' + e.roundScore + '점',
