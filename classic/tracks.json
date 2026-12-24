@@ -1,0 +1,222 @@
+[
+  {
+    "id": "fur-elise",
+    "composer": "베토벤",
+    "title": "엘리제를 위하여",
+    "audio": "audio/fur-elise.mp3",
+    "difficulty": 1,
+    "era": "고전파·낭만파",
+    "blurb": "누구나 한 번쯤 들어 본 '띠리리 띠리리'. 베토벤이 남긴 가장 사랑받는 피아노 소품이에요.",
+    "credit": "피아노: V Gao · 퍼블릭 도메인 (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "symphony5",
+    "composer": "베토벤",
+    "title": "교향곡 5번 '운명'",
+    "audio": "audio/symphony5.mp3",
+    "difficulty": 1,
+    "era": "고전파·낭만파",
+    "blurb": "'빠-빠-빠-빠아—' 네 개의 음으로 시작하는 운명의 문 두드리기. 베토벤은 '운명은 이렇게 문을 두드린다'고 말했다고 전해져요.",
+    "credit": "Fulda Symphonic Orchestra · Simon Schindler 지휘 · EFF Open Audio License (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "ode-to-joy",
+    "composer": "베토벤",
+    "title": "교향곡 9번 '환희의 송가'",
+    "audio": "audio/ode-to-joy.mp3",
+    "difficulty": 1,
+    "era": "고전파·낭만파",
+    "blurb": "'환희의 송가'. 베토벤이 시인 실러의 시에 곡을 붙였고, 지금은 유럽연합의 찬가로도 쓰여요.",
+    "credit": "Pro Musica Symphony Orchestra · Jascha Horenstein 지휘 · 퍼블릭 도메인 (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "moonlight",
+    "composer": "베토벤",
+    "title": "월광 소나타 1악장",
+    "audio": "audio/moonlight.mp3",
+    "difficulty": 2,
+    "era": "고전파·낭만파",
+    "blurb": "달빛 아래 호수처럼 잔잔한 셋잇단음표의 물결. '월광'이라는 이름은 훗날 사람들이 붙인 별명이에요.",
+    "credit": "피아노: Dorian Pâquet · CC BY-SA 4.0 (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "turkish-march",
+    "composer": "모차르트",
+    "title": "터키 행진곡",
+    "audio": "audio/turkish-march.mp3",
+    "difficulty": 1,
+    "era": "고전파",
+    "blurb": "모차르트가 오스만 제국의 군악대를 흉내 내 만든 '터키풍' 피아노 곡. 경쾌한 16분음표 가락이 귀에 맴돌아요.",
+    "credit": "피아노: Bernd Krueger · CC BY-SA 3.0 DE (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "eine-kleine",
+    "composer": "모차르트",
+    "title": "아이네 클라이네 나흐트무지크",
+    "audio": "audio/eine-kleine.mp3",
+    "difficulty": 2,
+    "era": "고전파",
+    "blurb": "모차르트의 세레나데 13번 첫 악장. 유럽 귀족의 집에서 저녁을 즐기며 연주하던 '작은 밤의 음악'이에요.",
+    "credit": "Advent Chamber Orchestra · Roxanna Pavel Goldstein 음악감독 · CC BY-SA 2.0 (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "twinkle",
+    "composer": "모차르트",
+    "title": "작은 별 변주곡",
+    "audio": "audio/twinkle.mp3",
+    "difficulty": 1,
+    "era": "고전파",
+    "blurb": "반짝반짝 작은 별… 프랑스 동요를 모차르트가 열두 가지 변주로 꾸몄어요. 오늘 들은 건 그 첫 번째 주제.",
+    "credit": "피아노: Andriy Bondarenko · CC BY-SA 4.0 (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "minuet",
+    "composer": "바흐",
+    "title": "미뉴에트 G장조",
+    "audio": "audio/minuet.mp3",
+    "difficulty": 2,
+    "era": "바로크",
+    "blurb": "오랫동안 바흐의 곡으로 알려졌지만, 실제 작곡가는 독일의 크리스티안 페첼. '안나 막달레나의 음악 노트'에 실려 전해졌어요.",
+    "credit": "피아노: Aaron Dunn (Musopen) · 퍼블릭 도메인 (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "toccata",
+    "composer": "바흐",
+    "title": "토카타와 푸가 D단조",
+    "audio": "audio/toccata.mp3",
+    "difficulty": 2,
+    "era": "바로크",
+    "blurb": "파이프 오르간의 웅장함을 그대로 담은 곡. 첫머리의 '라-솔-라—'와 내리달리는 음계가 오싹한 분위기를 만들어요.",
+    "credit": "오르간: Cor anglais 16 · Flentrop 오르간(오벌린 음악원) · CC BY-SA 3.0 (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "air",
+    "composer": "바흐",
+    "title": "G선상의 아리아",
+    "audio": "audio/air.mp3",
+    "difficulty": 2,
+    "era": "바로크",
+    "blurb": "바흐의 관현악 모음곡 3번 2악장. 바이올린의 가장 낮은 'G줄' 하나로 연주하도록 편곡되어 'G선상의 아리아'라 불려요.",
+    "credit": "United States Air Force Band, Air Force Strings · 퍼블릭 도메인 (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "spring",
+    "composer": "비발디",
+    "title": "사계 '봄' 1악장",
+    "audio": "audio/spring.mp3",
+    "difficulty": 1,
+    "era": "바로크",
+    "blurb": "봄이 오는 기쁨과 새소리를 그린 바이올린 협주곡. 사계 중 '봄' 1악장의 밝은 첫 주제예요.",
+    "credit": "바이올린: John Harrison · Robert Turizziani 지휘 · Wichita State University Chamber Players · CC BY-SA 1.0+ (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "nocturne",
+    "composer": "쇼팽",
+    "title": "녹턴 Op.9 No.2",
+    "audio": "audio/nocturne.mp3",
+    "difficulty": 2,
+    "era": "낭만파",
+    "blurb": "쇼팽의 녹턴 가운데 가장 사랑받는 곡. 잔잔한 반주 위로 달콤한 선율이 물결처럼 흐르지요.",
+    "credit": "피아노: Peter Johnston · CC0 (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "funeral-march",
+    "composer": "쇼팽",
+    "title": "장송 행진곡",
+    "audio": "audio/funeral-march.mp3",
+    "difficulty": 3,
+    "era": "낭만파",
+    "blurb": "장송 행진곡의 대명사. 쇼팽의 피아노 소나타 2번 3악장으로, 묵직한 발걸음 같은 리듬이 인상적이에요.",
+    "credit": "피아노: Paul Pitman · 퍼블릭 도메인 (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "swan-lake",
+    "composer": "차이콥스키",
+    "title": "백조의 호수",
+    "audio": "audio/swan-lake.mp3",
+    "difficulty": 2,
+    "era": "낭만파",
+    "blurb": "차이콥스키 발레 '백조의 호수'의 백조 테마. 오보에가 노래하듯 부르는 선율이 우아한 발레의 상징이 되었어요.",
+    "credit": "London Philharmonic Orchestra · John Barbirolli 지휘 (1933) · 퍼블릭 도메인 (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "sugar-plum",
+    "composer": "차이콥스키",
+    "title": "사탕요정의 춤",
+    "audio": "audio/sugar-plum.mp3",
+    "difficulty": 3,
+    "era": "낭만파",
+    "blurb": "호두까기 인형 2막의 '사탕요정의 춤'. 차이콥스키가 파리에서 처음 본 첼레스타의 영롱한 소리에 반해 곧바로 이 곡을 썼다고 해요.",
+    "credit": "Free Classical Music · CC BY 3.0 (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "canon",
+    "composer": "파헬벨",
+    "title": "캐논 D장조",
+    "audio": "audio/canon.mp3",
+    "difficulty": 1,
+    "era": "바로크",
+    "blurb": "같은 선율을 세 대의 바이올린이 차례로 따라가는 '돌림노래' 형식. 결혼식 입장곡으로도 너무 유명하죠.",
+    "credit": "United States Air Force Band, Strolling Strings · 퍼블릭 도메인 (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "dvorak",
+    "composer": "드보르작",
+    "title": "교향곡 9번 '신세계로부터' 2악장",
+    "audio": "audio/dvorak.mp3",
+    "difficulty": 3,
+    "era": "낭만파",
+    "blurb": "드보르작이 미국에서 그리워한 고향의 노래. 2악장 주제에는 가사 'Goin' Home'이 붙어 '귀향'으로도 알려졌어요.",
+    "credit": "Musopen 교향악단 음원 · 퍼블릭 도메인 (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "hungarian-dance5",
+    "composer": "브람스",
+    "title": "헝가리 무곡 5번",
+    "audio": "audio/hungarian-dance5.mp3",
+    "difficulty": 2,
+    "era": "낭만파",
+    "blurb": "브람스가 헝가리 집시 음악의 선율에서 영감을 받아 만든 다섯 번째 무곡. 빠르고 열정적인 리듬이 귀를 사로잡아요.",
+    "credit": "Fulda Symphonic Orchestra · Simon Schindler 지휘 · EFF Open Audio License (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "cancan",
+    "composer": "오펜바흐",
+    "title": "천국과 지옥 '캉캉'",
+    "audio": "audio/cancan.mp3",
+    "difficulty": 2,
+    "era": "낭만파",
+    "blurb": "'천국과 지옥' 2막의 '지옥의 갈롭'. 관객들이 너무 흥분해 극장이 난리가 났고, 훗날 파리의 물랭 루즈에서 '캉캉'으로 불리게 되었어요.",
+    "credit": "피아노: Gnissah · CC BY-SA 3.0 (Wikimedia Commons)",
+    "enabled": true
+  },
+  {
+    "id": "morning-mood",
+    "composer": "그리그",
+    "title": "페르 귄트 '아침의 기분'",
+    "audio": "audio/morning-mood.mp3",
+    "difficulty": 2,
+    "era": "낭만파",
+    "blurb": "페르 귄트가 바라보는 아프리카의 아침 풍경. 플루트의 맑은 선율이 해가 떠오르는 듯한 평화로움을 그려요.",
+    "credit": "Musopen Symphony · 퍼블릭 도메인 (Wikimedia Commons)",
+    "enabled": true
+  }
+]

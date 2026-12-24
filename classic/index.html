@@ -24,6 +24,8 @@
   --ok-bg:#13402b;
   --bad:#FFA0A0;
   --bad-bg:#55202b;
+  --amber:#FFB547;
+  --red:#FF6B6B;
   --serif:'Hahmlet', Georgia, 'Times New Roman', serif;
   --sans:'Pretendard', system-ui, -apple-system, 'Noto Sans KR', sans-serif;
 }
@@ -82,7 +84,8 @@ body{
   touch-action:manipulation;
   transition: transform .08s ease, background .2s ease, border-color .2s ease, filter .15s ease;
 }
-.btn:active{ transform: translateY(1px) scale(.99); filter:brightness(1.12); }
+.btn:active:not(:disabled){ transform: translateY(1px) scale(.99); filter:brightness(1.12); }
+.btn:disabled{ opacity:.55; cursor:default; }
 .btn.primary{
   background:linear-gradient(180deg,#F6E3B0 0%,#DFC076 52%,#c8a258 100%);
   border-color:#f8eac4;
@@ -91,6 +94,22 @@ body{
 }
 .btn.primary .sub{ color:#4b3a1a; }
 .btn .sub{ font-size:15px; font-weight:500; opacity:.85; }
+
+.link-btn{
+  align-self:center;
+  background:none;
+  border:none;
+  padding:8px 14px;
+  min-height:44px;
+  font-family:var(--sans);
+  font-size:15px;
+  color:var(--muted);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.link-btn:active{ color:var(--ivory); }
 
 /* ---------- home ---------- */
 .hero{ text-align:center; padding-top:6px; }
@@ -135,14 +154,13 @@ body{
 .top-rank .tr-main{ display:grid; gap:1px; min-width:0; }
 .top-rank .tr-cap{ font-size:13px; color:var(--muted); }
 .top-rank .tr-name{ font-family:var(--serif); font-size:21px; font-weight:800; color:var(--gold-hi); line-height:1.25; }
-.top-rank .tr-pct{ margin-left:auto; font-size:14px; color:var(--muted); white-space:nowrap; flex:0 0 auto; }
 .top-rank.empty{ background:rgba(255,255,255,.04); border-style:dashed; }
 .top-rank.empty .tr-name{ font-family:var(--sans); font-size:16px; font-weight:600; color:var(--muted); line-height:1.45; }
-.best-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:17px; color:var(--muted); }
-.best-row b{ color:var(--ivory); font-size:18px; font-weight:700; }
-.best-row .b-val{ display:flex; flex-direction:column; align-items:flex-end; line-height:1.3; text-align:right; }
-.best-row .b-rank{ color:var(--gold-hi); font-size:17px; font-weight:800; }
-.best-row .b-sub{ color:var(--muted); font-size:14px; font-weight:600; }
+.best-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:16px; color:var(--muted); }
+.best-row b{ color:var(--ivory); font-size:17px; font-weight:700; text-align:right; }
+.conf-meter{ height:8px; border-radius:99px; background:rgba(255,255,255,.1); overflow:hidden; }
+.conf-meter > i{ display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#b8954d,#F4DFA8); transition:width .4s ease; }
+.small-note{ margin:2px 0 0; font-size:13px; line-height:1.5; color:var(--muted); }
 
 .start-actions{ display:grid; gap:12px; margin-top:2px; }
 .start-actions .btn{ min-height:76px; font-size:22px; padding:16px 18px; }
@@ -159,6 +177,24 @@ body{
 }
 .foot-hint svg{ flex:0 0 auto; }
 
+.home-toast{
+  margin:0;
+  padding:10px 14px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:rgba(223,192,118,.12);
+  color:var(--gold-hi);
+  font-size:15px;
+  text-align:center;
+}
+.load-error{
+  display:flex; flex-direction:column; gap:8px;
+  padding:12px 14px; border-radius:14px;
+  border:1px solid rgba(255,160,160,.5); background:rgba(85,32,43,.5);
+  font-size:15px; color:#ffd5d5;
+}
+.load-error .btn{ min-height:46px; font-size:16px; padding:8px 12px; }
+
 /* ---------- quiz ---------- */
 .quiz-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .q-count{ font-family:var(--serif); font-weight:800; font-size:26px; color:var(--gold-hi); letter-spacing:.5px; }
@@ -167,13 +203,13 @@ body{
   display:inline-flex; align-items:center;
   padding:5px 12px;
   border-radius:999px;
-  font-size:16px; font-weight:700;
+  font-size:15px; font-weight:700;
   background:rgba(255,255,255,.07);
   border:1px solid var(--line);
   color:var(--ivory);
   white-space:nowrap;
 }
-.pill.streak{ background:rgba(223,192,118,.16); color:var(--gold-hi); border-color:var(--gold); }
+.pill.replay-pill{ background:rgba(255,181,71,.14); color:#FFD79A; border-color:rgba(255,181,71,.6); }
 
 .q-bar{ height:8px; border-radius:99px; background:rgba(255,255,255,.1); overflow:hidden; }
 .q-bar > i{ display:block; height:100%; width:0%; border-radius:99px;
@@ -193,51 +229,91 @@ body{
   border-color:var(--gold-hi);
   box-shadow:0 0 0 3px rgba(223,192,118,.16), 0 14px 32px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.16);
 }
-
 .eq{ display:flex; justify-content:center; align-items:flex-end; gap:5px; height:40px; margin-bottom:8px; }
 .eq i{ display:block; width:6px; height:10px; border-radius:4px; opacity:.45;
   background:linear-gradient(180deg,#FBF7EE,#DFC076); transform-origin:bottom; }
-.play-card.playing .eq i{ opacity:1; animation:eqBounce .62s ease-in-out infinite alternate; }
-.eq i:nth-child(2){ animation-delay:-.2s; animation-duration:.55s; }
-.eq i:nth-child(3){ animation-delay:-.34s; animation-duration:.72s; }
-.eq i:nth-child(4){ animation-delay:-.08s; animation-duration:.58s; }
-.eq i:nth-child(5){ animation-delay:-.28s; animation-duration:.66s; }
-.eq i:nth-child(6){ animation-delay:-.16s; animation-duration:.52s; }
-.eq i:nth-child(7){ animation-delay:-.4s; animation-duration:.7s; }
+.play-card.playing .eq i, .intro-eq.playing i{ opacity:1; animation:eqBounce .62s ease-in-out infinite alternate; }
+.eq i:nth-child(2), .intro-eq i:nth-child(2){ animation-delay:-.2s; animation-duration:.55s; }
+.eq i:nth-child(3), .intro-eq i:nth-child(3){ animation-delay:-.34s; animation-duration:.72s; }
+.eq i:nth-child(4), .intro-eq i:nth-child(4){ animation-delay:-.08s; animation-duration:.58s; }
+.eq i:nth-child(5), .intro-eq i:nth-child(5){ animation-delay:-.28s; animation-duration:.66s; }
+.eq i:nth-child(6), .intro-eq i:nth-child(6){ animation-delay:-.16s; animation-duration:.52s; }
+.eq i:nth-child(7), .intro-eq i:nth-child(7){ animation-delay:-.4s; animation-duration:.7s; }
 @keyframes eqBounce{ from{ height:8px; } to{ height:36px; } }
 
-.play-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  min-height:68px;
-  min-width:232px;
-  max-width:100%;
-  padding:14px 30px;
-  border-radius:999px;
-  border:1.5px solid #fbf0d2;
-  background:linear-gradient(180deg,#F6E3B0 0%,#DFC076 55%,#c8a258 100%);
-  color:#20170a;
-  font-family:var(--sans);
-  font-size:23px;
-  font-weight:800;
-  letter-spacing:-.2px;
-  cursor:pointer;
-  touch-action:manipulation;
-  box-shadow:0 8px 22px rgba(223,192,118,.3), inset 0 1px 0 rgba(255,255,255,.6);
-  transition: transform .08s ease, filter .15s ease;
-}
-.play-btn:active{ transform:translateY(1px) scale(.985); filter:brightness(1.06); }
-.play-card.playing .play-btn{ background:linear-gradient(180deg,#f7f2e6,#dcd2ba); border-color:#f3ead4; }
-.play-btn svg{ flex:0 0 auto; }
+.play-status{ margin:0 0 6px; font-family:var(--serif); font-size:21px; font-weight:800; color:var(--gold-hi); }
 
-.play-progress{ height:10px; border-radius:99px; background:rgba(255,255,255,.13); margin:16px 4px 8px; overflow:hidden; }
+.play-progress{ height:12px; border-radius:99px; background:rgba(255,255,255,.13); margin:8px 4px 8px; overflow:hidden; }
 .play-progress > i{ display:block; height:100%; width:0%; border-radius:99px;
   background:linear-gradient(90deg,#DFC076,#FBF7EE); }
 .play-meta{ display:flex; justify-content:space-between; gap:8px; font-size:15px; color:var(--muted); padding:0 4px; }
-.play-hint{ margin:4px 0 0; font-size:15px; color:var(--muted); }
-.play-hint.warn{ color:#ffc9c9; }
+.skip-link{
+  margin-top:8px;
+  background:none;
+  border:none;
+  padding:10px 16px;
+  min-height:46px;
+  font-family:var(--sans);
+  font-size:16px;
+  font-weight:600;
+  color:var(--muted);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.skip-link:active{ color:var(--ivory); }
+.play-card .btn{ margin-top:8px; min-height:50px; font-size:17px; padding:10px 14px; }
+
+/* countdown bar graph + replay */
+.countdown{
+  border-radius:22px;
+  padding:14px 14px 14px;
+  border:1.5px solid rgba(223,192,118,.38);
+  background:rgba(15,26,48,.82);
+  display:grid;
+  gap:8px;
+  animation:fadeUp .22s ease both;
+}
+.cd-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+.cd-label{ font-size:17px; font-weight:700; color:var(--muted); }
+.cd-num{ font-family:var(--serif); font-size:34px; font-weight:800; line-height:1; color:var(--gold-hi); font-variant-numeric:tabular-nums; }
+.cd-bar{
+  position:relative;
+  height:24px;
+  border-radius:10px;
+  background:rgba(255,255,255,.1);
+  border:1px solid var(--line);
+  overflow:hidden;
+}
+.cd-bar > i{
+  display:block; height:100%; width:100%;
+  background:linear-gradient(90deg,#F4DFA8,#DFC076);
+}
+.cd-bar::after{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:repeating-linear-gradient(90deg, transparent 0, transparent calc(20% - 1.5px), rgba(10,19,38,.7) calc(20% - 1.5px), rgba(10,19,38,.7) 20%);
+}
+.countdown.warn .cd-num{ color:var(--amber); }
+.countdown.warn .cd-bar > i{ background:linear-gradient(90deg,#FFD08A,#FFB547); }
+.countdown.danger .cd-num{ color:var(--red); animation:cdPulse .5s ease-in-out infinite alternate; }
+.countdown.danger .cd-bar > i{ background:linear-gradient(90deg,#FF9B9B,#FF6B6B); }
+@keyframes cdPulse{ from{ transform:scale(1); } to{ transform:scale(1.12); } }
+.cd-ticks{ display:flex; justify-content:space-between; padding:0 2px; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+
+.replay-btn{ min-height:56px; font-size:18px; padding:10px 14px; }
+.replay-btn .sub{ font-size:13.5px; line-height:1.4; }
+.replay-badge{
+  justify-self:center;
+  display:inline-flex; align-items:center;
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:14px; font-weight:700;
+  background:rgba(255,181,71,.16);
+  border:1px solid rgba(255,181,71,.65);
+  color:#FFD79A;
+  text-align:center;
+}
 
 .options{ display:grid; gap:12px; }
 .option{
@@ -272,6 +348,7 @@ body{
 .option.wrong .num{ background:var(--bad); color:#3a0a10; }
 .option.dim{ opacity:.5; }
 .option:disabled{ cursor:default; }
+.options.locked .option{ opacity:.45; }
 
 .feedback{
   border-radius:22px;
@@ -279,7 +356,7 @@ body{
   border:1.5px solid rgba(223,192,118,.4);
   background:rgba(15,26,48,.88);
   display:grid;
-  gap:10px;
+  gap:8px;
   animation:fadeUp .25s ease both;
 }
 .feedback.good{ border-color:rgba(123,227,163,.72); }
@@ -290,105 +367,202 @@ body{
 .feedback.bad .fb-title{ color:#FFB8B8; }
 .fb-correct{ margin:0; font-size:19px; font-weight:800; color:var(--gold-hi); }
 .fb-blurb{ margin:0; font-size:17.5px; line-height:1.55; color:var(--ivory); }
-.fb-actions{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:2px; }
-.fb-actions .btn{ min-height:56px; font-size:18px; padding:10px 12px; }
-@media (max-width:370px){ .fb-actions{ grid-template-columns:1fr; } }
+.fb-auto{ height:6px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden; }
+.fb-auto > i{ display:block; height:100%; width:100%; background:linear-gradient(90deg,#DFC076,#FBF7EE); }
+.fb-next-note{ margin:0; font-size:14px; color:var(--muted); text-align:right; }
 
 /* ---------- result ---------- */
 .result-hero{ text-align:center; display:grid; justify-items:center; gap:4px; padding-top:4px; }
 .rank-badge{
-  width:96px; height:96px; border-radius:50%;
+  width:88px; height:88px; border-radius:50%;
   display:grid; place-items:center;
-  font-size:46px; line-height:1;
+  font-size:42px; line-height:1;
   background:radial-gradient(120% 120% at 50% 0%, rgba(244,223,168,.3), rgba(223,192,118,.08) 72%);
   border:2px solid var(--gold);
   box-shadow:0 0 0 5px rgba(223,192,118,.12), 0 10px 24px rgba(0,0,0,.32);
   margin-bottom:2px;
 }
-.ladder-section{ display:grid; gap:10px; margin-top:2px; }
-.ladder-title{ margin:2px 0 0; font-family:var(--serif); font-size:21px; font-weight:800; color:var(--gold-hi); }
-.ladder-pos{ margin:-4px 0 0; font-size:15px; color:var(--muted); }
-.ladder{ list-style:none; margin:0; padding:0; display:grid; gap:5px; }
-.ladder-item{
-  display:flex; align-items:center; gap:10px;
-  padding:7px 12px 7px 10px;
-  border-radius:12px;
-  border:1px solid rgba(223,192,118,.16);
-  background:rgba(255,255,255,.03);
-  font-size:16px; color:var(--muted); opacity:.72;
-}
-.ladder-item .l-e{ flex:0 0 26px; text-align:center; font-size:19px; line-height:1; }
-.ladder-item .l-name{ flex:1; font-weight:600; min-width:0; }
-.ladder-item .l-range{ flex:0 0 auto; font-size:14px; font-variant-numeric:tabular-nums; }
-.ladder-item.current{
-  opacity:1;
-  background:linear-gradient(180deg,#F6E3B0 0%,#DFC076 60%,#c8a258 100%);
-  border-color:#fbf0d2; color:#20170a; font-weight:800;
-  padding-top:11px; padding-bottom:11px;
-  box-shadow:0 6px 16px rgba(223,192,118,.25);
-}
-.ladder-item.current .l-name{ font-weight:800; font-size:17px; }
-.ladder-item.current .l-range{ font-weight:700; }
-.r-score{ font-family:var(--serif); font-weight:800; font-size:62px; line-height:1.05; color:var(--gold-hi); margin:0; letter-spacing:-1px; }
-.r-score small{ font-size:28px; font-weight:700; color:var(--muted); letter-spacing:0; }
-.r-pct{ margin:0; font-size:17px; color:var(--muted); }
-.r-rank{ margin:6px 0 0; font-family:var(--serif); font-size:30px; font-weight:800; color:var(--ivory); line-height:1.25; }
-.r-rank-line{ margin:0; font-size:17px; color:var(--muted); }
-.new-best{
-  margin-top:6px;
-  display:inline-flex; align-items:center; gap:6px;
-  padding:6px 14px; border-radius:999px;
-  background:rgba(223,192,118,.16); border:1px solid var(--gold);
-  color:var(--gold-hi); font-size:15px; font-weight:700;
-}
-.result-actions{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:2px; }
-.result-actions .btn{ min-height:60px; font-size:19px; }
+.r-band{ margin:0; font-family:var(--serif); font-size:56px; font-weight:800; line-height:1.1; color:var(--gold-hi); letter-spacing:-1px; }
+.r-headline{ margin:4px 0 0; font-family:var(--serif); font-size:23px; font-weight:800; line-height:1.35; color:var(--ivory); }
+.r-remark{ margin:4px 0 0; font-size:18px; line-height:1.5; color:#FFE4B5; }
+.r-disclaimer{ margin:4px 0 0; font-size:13px; line-height:1.5; color:var(--muted); }
 
-.review-section{ display:grid; gap:10px; margin-top:4px; }
-.review-title{ margin:2px 0 0; font-family:var(--serif); font-size:21px; font-weight:800; color:var(--gold-hi); }
-.review-sub{ margin:-4px 0 0; font-size:15px; color:var(--muted); }
-.review-list{ display:grid; gap:10px; }
+.cycle-banner{
+  padding:12px 14px;
+  border-radius:16px;
+  border:1.5px solid var(--gold);
+  background:rgba(223,192,118,.16);
+  color:var(--gold-hi);
+  font-weight:700;
+  font-size:17px;
+  text-align:center;
+  line-height:1.45;
+}
+
+.score-card{
+  border-radius:20px;
+  padding:14px 16px;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--line);
+  display:grid;
+  gap:8px;
+}
+.sc-row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:17px; color:var(--muted); }
+.sc-row b{ font-family:var(--serif); font-size:34px; font-weight:800; color:var(--gold-hi); line-height:1.1; }
+.sc-detail{ margin:0; font-size:14.5px; line-height:1.5; color:var(--muted); }
+.sc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:2px; }
+.sc-grid > div{ display:grid; gap:1px; padding:9px 11px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid rgba(223,192,118,.16); }
+.sc-grid span{ font-size:13px; color:var(--muted); }
+.sc-grid b{ font-size:17px; font-weight:800; color:var(--ivory); }
+
+.conf-card{
+  border-radius:20px;
+  padding:14px 16px;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--line);
+  display:grid;
+  gap:8px;
+}
+.conf-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:16px; color:var(--muted); }
+.conf-head b{ font-size:19px; font-weight:800; color:var(--gold-hi); text-align:right; }
+.conf-note{ margin:0; font-size:14px; line-height:1.5; color:var(--muted); }
+
+.review-section{
+  border:1px solid rgba(223,192,118,.3);
+  border-radius:18px;
+  padding:6px 14px 12px;
+  background:rgba(255,255,255,.035);
+}
+.review-section summary{
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:48px;
+  font-family:var(--serif);
+  font-size:19px;
+  font-weight:800;
+  color:var(--gold-hi);
+}
+.review-section summary::-webkit-details-marker{ display:none; }
+.review-section summary::after{ content:'▾'; margin-left:auto; font-size:15px; color:var(--muted); transition:transform .2s ease; }
+.review-section[open] summary::after{ transform:rotate(180deg); }
+.review-list{ display:grid; gap:10px; padding-top:4px; }
 .review-item{
-  display:flex; align-items:center; justify-content:space-between; gap:10px;
-  padding:10px 10px 10px 16px;
-  background:rgba(255,255,255,.055);
-  border:1px solid rgba(223,192,118,.26);
+  display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+  padding:11px 12px 12px 14px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(223,192,118,.24);
   border-radius:16px;
 }
-.rv-label{ font-size:18px; font-weight:700; line-height:1.35; min-width:0; }
+.review-item.missed{ border-color:rgba(255,160,160,.62); background:rgba(85,32,43,.32); }
+.review-item.ok{ border-color:rgba(123,227,163,.42); }
+.rv-main{ min-width:0; display:grid; gap:4px; flex:1; }
+.rv-head{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.rv-tag{
+  flex:0 0 auto;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:800;
+  background:rgba(255,255,255,.1);
+  border:1px solid var(--line);
+  color:var(--ivory);
+}
+.review-item.missed .rv-tag{ background:var(--bad-bg); border-color:var(--bad); color:#FFD5D5; }
+.review-item.ok .rv-tag{ background:var(--ok-bg); border-color:var(--ok); color:#CFF7DE; }
+.rv-name{ font-size:17.5px; font-weight:800; line-height:1.35; }
+.rv-blurb{ margin:0; font-size:15px; line-height:1.5; color:var(--ivory); }
+.rv-meta{ margin:0; font-size:13px; color:var(--muted); }
+.rv-credit{ margin:0; font-size:12px; line-height:1.45; color:var(--muted); opacity:.85; }
 .rv-btn{
   flex:0 0 auto;
-  min-height:48px; min-width:96px;
-  padding:8px 14px;
+  min-height:48px; min-width:86px;
+  padding:8px 12px;
   border-radius:14px;
   border:1.5px solid rgba(223,192,118,.55);
   background:rgba(223,192,118,.14);
   color:var(--gold-hi);
-  font-family:var(--sans); font-size:17px; font-weight:700;
+  font-family:var(--sans); font-size:16px; font-weight:700;
   cursor:pointer; touch-action:manipulation;
   transition: transform .08s ease, background .2s;
 }
 .rv-btn:active{ transform:scale(.97); }
 .rv-btn.playing{ background:linear-gradient(180deg,#F6E3B0,#DFC076); color:#20170a; border-color:#fbf0d2; }
-.review-empty{
-  padding:18px 16px;
-  border-radius:18px;
-  border:1px solid rgba(123,227,163,.5);
-  background:rgba(19,64,43,.55);
-  font-size:18px;
-  line-height:1.5;
+
+.result-actions{ display:grid; gap:10px; margin-top:2px; }
+.result-actions .btn{ min-height:64px; font-size:21px; }
+.result-actions.secondary{ grid-template-columns:1fr 1fr; }
+.result-actions.secondary .btn{ min-height:56px; font-size:17px; padding:10px 10px; }
+.copy-toast{
+  margin:0;
   text-align:center;
+  font-size:15px;
+  color:var(--ok);
+  font-weight:700;
+}
+.share-fallback{
+  width:100%;
+  min-height:120px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:rgba(0,0,0,.3);
+  color:var(--ivory);
+  font-family:var(--sans);
+  font-size:14px;
+  padding:10px;
 }
 
+/* ---------- overlays ---------- */
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(5,10,22,.82);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+.intro-card, .modal-card{
+  width:100%;
+  max-width:460px;
+  border-radius:26px;
+  padding:26px 22px 22px;
+  text-align:center;
+  background:radial-gradient(120% 110% at 50% 0%, #243b64 0%, #142443 55%, #0d1830 100%);
+  border:1.5px solid var(--gold);
+  box-shadow:0 20px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14);
+  animation:fadeUp .25s ease both;
+}
+.intro-icon{ font-size:42px; line-height:1; margin-bottom:8px; }
+.intro-eq{ display:flex; justify-content:center; align-items:flex-end; gap:5px; height:36px; margin:0 0 10px; }
+.intro-eq i{ display:block; width:6px; height:10px; border-radius:4px; opacity:.45; background:linear-gradient(180deg,#FBF7EE,#DFC076); transform-origin:bottom; }
+.intro-line{ margin:0; font-family:var(--serif); font-size:24px; font-weight:800; line-height:1.45; color:var(--gold-hi); }
+.intro-line + .intro-line{ margin-top:6px; color:var(--ivory); font-size:22px; }
+.intro-hint{ margin:10px 0 0; font-size:14px; color:var(--muted); min-height:0; }
+.intro-actions{ display:grid; gap:8px; margin-top:16px; }
+.intro-actions .btn{ min-height:54px; font-size:18px; }
+.intro-actions .btn.primary{ min-height:60px; font-size:20px; }
+
+.modal-card h2{ margin:0 0 8px; font-family:var(--serif); font-size:23px; font-weight:800; color:var(--gold-hi); line-height:1.35; }
+.modal-card p{ margin:0; font-size:16.5px; line-height:1.55; color:var(--ivory); }
+.modal-actions{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+.modal-actions .btn{ min-height:56px; font-size:18px; padding:10px 12px; }
+
 @media (prefers-reduced-motion: reduce){
-  .screen.active, .feedback{ animation:none; }
-  .play-card.playing .eq i{ animation:none; height:26px; }
-  .q-bar > i{ transition:none; }
+  .screen.active, .feedback, .countdown, .intro-card, .modal-card{ animation:none; }
+  .play-card.playing .eq i, .intro-eq.playing i{ animation:none; height:26px; }
+  .q-bar > i, .conf-meter > i{ transition:none; }
+  .countdown.danger .cd-num{ animation:none; }
 }
 
 /* ---------- credits ---------- */
 .credits{
-  margin-top:10px;
+  margin-top:6px;
   border:1px solid rgba(223,192,118,.26);
   border-radius:16px;
   padding:10px 14px;
@@ -453,35 +627,40 @@ body{
         </g>
       </svg>
       <h1 class="title">클래식 한 소절 퀴즈</h1>
-      <p class="subtitle">6초만 듣고 작곡가와 곡명을 맞혀 보세요!</p>
+      <p class="subtitle">6초만 듣고 작곡가와 곡명을 맞혀 보세요! · 한 라운드 5곡</p>
     </div>
 
     <div class="rule" aria-hidden="true"><i></i></div>
 
     <div class="best-card" aria-live="polite">
-      <p class="best-title">최고 기록</p>
+      <p class="best-title">나의 추정 클래식 교양 수준</p>
       <div class="top-rank empty" id="top-rank">
-        <span class="tr-emoji" id="top-rank-emoji" hidden>🎻</span>
+        <span class="tr-emoji" id="top-rank-emoji" hidden>🎼</span>
         <span class="tr-main">
-          <span class="tr-cap">최고 달성 악기 계급</span>
-          <span class="tr-name" id="top-rank-name">아직 계급이 없어요 — 첫 도전을 해 보세요!</span>
+          <span class="tr-cap" id="top-rank-cap">최근 추정</span>
+          <span class="tr-name" id="top-rank-name">아직 기록이 없어요 — 첫 5곡에 도전해 보세요!</span>
         </span>
-        <span class="tr-pct" id="top-rank-pct" hidden></span>
       </div>
-      <div class="best-row"><span>10곡 도전</span><b id="best-10" class="b-val">도전해 보세요</b></div>
-      <div class="best-row"><span>20곡 도전</span><b id="best-20" class="b-val">도전해 보세요</b></div>
+      <div class="best-row"><span>신뢰도</span><b id="best-conf">–</b></div>
+      <div class="conf-meter" aria-hidden="true"><i id="home-conf-fill"></i></div>
+      <div class="best-row"><span>누적</span><b id="best-cum">0라운드 · 0곡</b></div>
+      <div class="best-row"><span>출제 현황</span><b id="home-pool">–</b></div>
+      <p class="small-note" id="home-note" hidden>※ 실제 이용자 통계가 쌓이기 전까지는 정답률·난이도 기반 추정 백분위입니다.</p>
     </div>
 
     <div class="start-actions">
-      <button type="button" id="start-10" class="btn primary">
-        <span>10곡 가볍게 도전</span>
-        <span class="sub">랜덤 10곡 · 약 2분</span>
-      </button>
-      <button type="button" id="start-20" class="btn">
-        <span>20곡 전체 도전</span>
-        <span class="sub">명곡 20곡 전부 · 약 4분</span>
+      <button type="button" id="start-btn" class="btn primary" disabled>
+        <span>시작</span>
+        <span class="sub">곡 목록 불러오는 중…</span>
       </button>
     </div>
+
+    <div class="load-error" id="load-error" hidden>
+      <span id="load-error-msg"></span>
+      <button type="button" id="retry-btn" class="btn">다시 불러오기</button>
+    </div>
+
+    <p class="home-toast" id="home-toast" hidden></p>
 
     <p class="foot-hint">
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#DFC076" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -489,11 +668,13 @@ body{
         <path d="M16.5 8.5a5 5 0 0 1 0 7"/>
         <path d="M19 6a8.5 8.5 0 0 1 0 12"/>
       </svg>
-      <span>소리를 켜고 버튼을 눌러 주세요</span>
+      <span>6초 듣기 → 5초 안에 선택 · 다시 듣기는 한 번에 −5%p</span>
     </p>
 
+    <button type="button" id="reset-btn" class="link-btn">기록 초기화</button>
+
     <details class="credits" id="credits-home">
-      <summary>음원 출처 (Wikimedia Commons · 퍼블릭 도메인/CC)</summary>
+      <summary id="credits-summary">음원 출처 (20곡)</summary>
       <ol class="credit-list" id="credit-list-home"></ol>
       <p class="credit-note">모두 Wikimedia Commons에 공개된 실제 연주 녹음(퍼블릭 도메인·CC 라이선스)에서 6초를 잘라 사용했습니다. 각 녹음의 라이선스에 따라 연주자와 라이선스를 표시합니다.</p>
     </details>
@@ -502,32 +683,43 @@ body{
   <!-- ================= QUIZ ================= -->
   <section id="screen-quiz" class="screen" aria-label="문제">
     <div class="quiz-top">
-      <div class="q-count" id="q-counter">1 / 10</div>
+      <div class="q-count" id="q-counter">1 / 5</div>
       <div class="q-stats">
-        <span class="pill" id="q-score">정답 0</span>
-        <span class="pill streak" id="q-streak" hidden>2연속 정답</span>
+        <span class="pill" id="q-correct">정답 0</span>
+        <span class="pill replay-pill" id="q-replay" hidden>다시 듣기 0회</span>
       </div>
     </div>
     <div class="q-bar" aria-hidden="true"><i id="q-fill"></i></div>
 
-    <div class="play-card" id="play-card">
+    <div class="play-card playing" id="play-card">
       <div class="eq" aria-hidden="true">
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
-      <button type="button" class="play-btn" id="play-btn" aria-pressed="false">
-        <svg id="play-icon-play" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.3v15.4L19.5 12z" fill="currentColor"/></svg>
-        <svg id="play-icon-stop" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="5" y="5" width="14" height="14" rx="2.5" fill="currentColor"/></svg>
-        <span id="play-label">6초 들어보기</span>
-      </button>
+      <p class="play-status" id="play-status">듣는 중... 집중하세요!</p>
       <div class="play-progress" aria-hidden="true"><i id="play-progress-fill"></i></div>
       <div class="play-meta">
-        <span id="play-left">한 소절 · 6초</span>
+        <span>한 소절 · 6초</span>
         <span id="play-time">6.0초</span>
       </div>
-      <p class="play-hint" id="play-hint">몇 번이든 다시 들을 수 있어요.</p>
+      <button type="button" class="skip-link" id="skip-audio">바로 문제 보기 →</button>
+      <button type="button" class="btn" id="audio-fallback" hidden>▶ 소리 재생</button>
     </div>
 
-    <div class="options" id="options" role="group" aria-label="보기"></div>
+    <div class="countdown" id="countdown" hidden>
+      <div class="cd-head">
+        <span class="cd-label">정답을 고르세요!</span>
+        <span class="cd-num" id="cd-num" aria-live="off">5</span>
+      </div>
+      <div class="cd-bar" aria-hidden="true"><i id="cd-fill"></i></div>
+      <div class="cd-ticks" aria-hidden="true"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>땡!</span></div>
+      <span class="replay-badge" id="replay-badge" hidden></span>
+      <button type="button" class="btn replay-btn" id="replay-btn">
+        <span>한 번 더 듣기 (-5%)</span>
+        <span class="sub" id="replay-sub">한 번에 −5%p · 몇 번이든 다시 들을 수 있어요</span>
+      </button>
+    </div>
+
+    <div class="options" id="options" role="group" aria-label="보기" hidden></div>
 
     <div class="feedback" id="feedback" hidden aria-live="polite">
       <div class="fb-head">
@@ -535,648 +727,1249 @@ body{
         <p class="fb-correct" id="fb-correct" hidden></p>
       </div>
       <p class="fb-blurb" id="fb-blurb"></p>
-      <div class="fb-actions">
-        <button type="button" class="btn" id="fb-again">한 번 더 듣기</button>
-        <button type="button" class="btn primary" id="fb-next">다음 문제 →</button>
-      </div>
+      <div class="fb-auto" aria-hidden="true"><i id="fb-auto-fill"></i></div>
+      <p class="fb-next-note" id="fb-next-note">잠시 뒤 다음 문제로 자동으로 넘어갑니다…</p>
     </div>
   </section>
 
   <!-- ================= RESULT ================= -->
   <section id="screen-result" class="screen" aria-label="결과">
     <div class="result-hero">
-      <div class="rank-badge" id="r-badge" aria-hidden="true">🎻</div>
-      <p class="r-score" id="r-score">0<small> / 10</small></p>
-      <p class="r-pct" id="r-pct"></p>
-      <h2 class="r-rank" id="r-rank"></h2>
-      <p class="r-rank-line" id="r-rank-line"></p>
-      <span class="new-best" id="r-newbest" hidden>새로운 최고 기록!</span>
+      <div class="rank-badge" id="r-badge" aria-hidden="true">🎼</div>
+      <p class="r-band" id="r-band">–</p>
+      <h2 class="r-headline" id="r-headline"></h2>
+      <p class="r-remark" id="r-remark"></p>
+      <p class="r-disclaimer">※ 실제 이용자 통계가 쌓이기 전까지는 정답률·난이도 기반 추정 백분위입니다.</p>
     </div>
 
-    <div class="ladder-section">
-      <h3 class="ladder-title">오케스트라 악기 계급</h3>
-      <p class="ladder-pos" id="r-ladder-pos"></p>
-      <ol class="ladder" id="r-ladder"></ol>
+    <div class="cycle-banner" id="cycle-banner" hidden>전체 20곡 1회 완주! 다음 라운드부터 다시 섞어 출제됩니다</div>
+
+    <div class="score-card">
+      <div class="sc-row"><span>이번 라운드 점수</span><b id="r-round-score">0점</b></div>
+      <p class="sc-detail" id="r-breakdown"></p>
+      <div class="sc-grid">
+        <div><span>맞힌 수</span><b id="r-correct">0 / 5</b></div>
+        <div><span>다시 듣기 감점</span><b id="r-replay-deduct">−0%p (0회)</b></div>
+        <div><span>누적 평균 (난이도 가중)</span><b id="r-cum-avg">0점</b></div>
+        <div><span>도전 기록</span><b id="r-cum-rounds">0라운드 · 0곡</b></div>
+      </div>
     </div>
 
-    <div class="review-empty" id="review-empty" hidden></div>
+    <div class="conf-card">
+      <div class="conf-head"><span>신뢰도 (표본 규모)</span><b id="r-conf">–</b></div>
+      <div class="conf-meter" aria-hidden="true"><i id="r-conf-fill"></i></div>
+      <p class="conf-note" id="r-conf-note"></p>
+    </div>
 
-    <div class="review-section" id="review-section" hidden>
-      <h3 class="review-title">다시 들어 볼 곡</h3>
-      <p class="review-sub">틀린 곡만 모았어요. 6초씩 다시 들어 보세요.</p>
+    <details class="review-section" id="review-details">
+      <summary>이번 라운드 해설 · 다시 듣기</summary>
       <div class="review-list" id="review-list"></div>
-    </div>
+    </details>
 
     <div class="result-actions">
-      <button type="button" class="btn primary" id="r-again">다시 도전</button>
-      <button type="button" class="btn" id="r-home">홈으로</button>
+      <button type="button" class="btn primary" id="r-next">
+        <span>다음 5곡 진행하기</span>
+        <span class="sub">새 5곡으로 이어서 도전</span>
+      </button>
     </div>
-
-    <details class="credits" id="credits-result">
-      <summary>음원 출처 (Wikimedia Commons · 퍼블릭 도메인/CC)</summary>
-      <ol class="credit-list" id="credit-list-result"></ol>
-      <p class="credit-note">모두 Wikimedia Commons에 공개된 실제 연주 녹음(퍼블릭 도메인·CC 라이선스)에서 6초를 잘라 사용했습니다. 각 녹음의 라이선스에 따라 연주자와 라이선스를 표시합니다.</p>
-    </details>
+    <div class="result-actions secondary">
+      <button type="button" class="btn" id="r-share">결과 공유 문구 복사</button>
+      <button type="button" class="btn" id="r-home">처음으로</button>
+    </div>
+    <p class="copy-toast" id="copy-toast" hidden></p>
+    <textarea class="share-fallback" id="share-fallback" rows="6" readonly hidden aria-label="공유 문구"></textarea>
   </section>
 </div>
 
+<!-- ================= INTRO OVERLAY ================= -->
+<div class="overlay" id="intro-overlay" hidden>
+  <div class="intro-card" role="dialog" aria-modal="true" aria-label="음악 감상 시작 안내">
+    <div class="intro-icon" aria-hidden="true">🎼</div>
+    <div class="intro-eq" id="intro-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="intro-line">지금부터 음악 감상이 시작되겠습니다.</p>
+    <p class="intro-line">5문제 모두 나갈 때까지 빨리 선택해 주시기 바랍니다.</p>
+    <p class="intro-hint" id="intro-hint"></p>
+    <div class="intro-actions">
+      <button type="button" class="btn primary" id="intro-fallback" hidden>▶ 소리 재생</button>
+      <button type="button" class="btn" id="intro-skip">바로 시작 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CONFIRM MODAL ================= -->
+<div class="overlay" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title"></h2>
+    <p id="modal-body"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="modal-cancel">취소</button>
+      <button type="button" class="btn primary" id="modal-confirm">확인</button>
+    </div>
+  </div>
+</div>
+
 <script id="core">
-/*__TRACKS_BEGIN__*/const TRACKS = [{"id": "fur-elise", "composer": "베토벤", "title": "엘리제를 위하여", "label": "베토벤 — 엘리제를 위하여", "blurb": "누구나 한 번쯤 들어 본 '띠리리 띠리리'. 베토벤이 남긴 가장 사랑받는 피아노 소품이에요.", "credit": "피아노: V Gao · 퍼블릭 도메인 (Wikimedia Commons)"}, {"id": "symphony5", "composer": "베토벤", "title": "교향곡 5번 '운명'", "label": "베토벤 — 교향곡 5번 '운명'", "blurb": "'빠-빠-빠-빠아—' 네 개의 음으로 시작하는 운명의 문 두드리기. 베토벤은 '운명은 이렇게 문을 두드린다'고 말했다고 전해져요.", "credit": "Fulda Symphonic Orchestra · Simon Schindler 지휘 · EFF Open Audio License (Wikimedia Commons)"}, {"id": "ode-to-joy", "composer": "베토벤", "title": "교향곡 9번 '환희의 송가'", "label": "베토벤 — 교향곡 9번 '환희의 송가'", "blurb": "'환희의 송가'. 베토벤이 시인 실러의 시에 곡을 붙였고, 지금은 유럽연합의 찬가로도 쓰여요.", "credit": "Pro Musica Symphony Orchestra · Jascha Horenstein 지휘 · 퍼블릭 도메인 (Wikimedia Commons)"}, {"id": "moonlight", "composer": "베토벤", "title": "월광 소나타 1악장", "label": "베토벤 — 월광 소나타 1악장", "blurb": "달빛 아래 호수처럼 잔잔한 셋잇단음표의 물결. '월광'이라는 이름은 훗날 사람들이 붙인 별명이에요.", "credit": "피아노: Dorian Pâquet · CC BY-SA 4.0 (Wikimedia Commons)"}, {"id": "turkish-march", "composer": "모차르트", "title": "터키 행진곡", "label": "모차르트 — 터키 행진곡", "blurb": "모차르트가 오스만 제국의 군악대를 흉내 내 만든 '터키풍' 피아노 곡. 경쾌한 16분음표 가락이 귀에 맴돌아요.", "credit": "피아노: Bernd Krueger · CC BY-SA 3.0 DE (Wikimedia Commons)"}, {"id": "eine-kleine", "composer": "모차르트", "title": "아이네 클라이네 나흐트무지크", "label": "모차르트 — 아이네 클라이네 나흐트무지크", "blurb": "모차르트의 세레나데 13번 첫 악장. 유럽 귀족의 집에서 저녁을 즐기며 연주하던 '작은 밤의 음악'이에요.", "credit": "Advent Chamber Orchestra · Roxanna Pavel Goldstein 음악감독 · CC BY-SA 2.0 (Wikimedia Commons)"}, {"id": "twinkle", "composer": "모차르트", "title": "작은 별 변주곡", "label": "모차르트 — 작은 별 변주곡", "blurb": "반짝반짝 작은 별… 프랑스 동요를 모차르트가 열두 가지 변주로 꾸몄어요. 오늘 들은 건 그 첫 번째 주제.", "credit": "피아노: Andriy Bondarenko · CC BY-SA 4.0 (Wikimedia Commons)"}, {"id": "minuet", "composer": "바흐", "title": "미뉴에트 G장조", "label": "바흐 — 미뉴에트 G장조", "blurb": "오랫동안 바흐의 곡으로 알려졌지만, 실제 작곡가는 독일의 크리스티안 페첼. '안나 막달레나의 음악 노트'에 실려 전해졌어요.", "credit": "피아노: Aaron Dunn (Musopen) · 퍼블릭 도메인 (Wikimedia Commons)"}, {"id": "toccata", "composer": "바흐", "title": "토카타와 푸가 D단조", "label": "바흐 — 토카타와 푸가 D단조", "blurb": "파이프 오르간의 웅장함을 그대로 담은 곡. 첫머리의 '라-솔-라—'와 내리달리는 음계가 오싹한 분위기를 만들어요.", "credit": "오르간: Cor anglais 16 · Flentrop 오르간(오벌린 음악원) · CC BY-SA 3.0 (Wikimedia Commons)"}, {"id": "air", "composer": "바흐", "title": "G선상의 아리아", "label": "바흐 — G선상의 아리아", "blurb": "바흐의 관현악 모음곡 3번 2악장. 바이올린의 가장 낮은 'G줄' 하나로 연주하도록 편곡되어 'G선상의 아리아'라 불려요.", "credit": "United States Air Force Band, Air Force Strings · 퍼블릭 도메인 (Wikimedia Commons)"}, {"id": "spring", "composer": "비발디", "title": "사계 '봄' 1악장", "label": "비발디 — 사계 '봄' 1악장", "blurb": "봄이 오는 기쁨과 새소리를 그린 바이올린 협주곡. 사계 중 '봄' 1악장의 밝은 첫 주제예요.", "credit": "바이올린: John Harrison · Robert Turizziani 지휘 · Wichita State University Chamber Players · CC BY-SA 1.0+ (Wikimedia Commons)"}, {"id": "nocturne", "composer": "쇼팽", "title": "녹턴 Op.9 No.2", "label": "쇼팽 — 녹턴 Op.9 No.2", "blurb": "쇼팽의 녹턴 가운데 가장 사랑받는 곡. 잔잔한 반주 위로 달콤한 선율이 물결처럼 흐르지요.", "credit": "피아노: Peter Johnston · CC0 (Wikimedia Commons)"}, {"id": "funeral-march", "composer": "쇼팽", "title": "장송 행진곡", "label": "쇼팽 — 장송 행진곡", "blurb": "장송 행진곡의 대명사. 쇼팽의 피아노 소나타 2번 3악장으로, 묵직한 발걸음 같은 리듬이 인상적이에요.", "credit": "피아노: Paul Pitman · 퍼블릭 도메인 (Wikimedia Commons)"}, {"id": "swan-lake", "composer": "차이콥스키", "title": "백조의 호수", "label": "차이콥스키 — 백조의 호수", "blurb": "차이콥스키 발레 '백조의 호수'의 백조 테마. 오보에가 노래하듯 부르는 선율이 우아한 발레의 상징이 되었어요.", "credit": "London Philharmonic Orchestra · John Barbirolli 지휘 (1933) · 퍼블릭 도메인 (Wikimedia Commons)"}, {"id": "sugar-plum", "composer": "차이콥스키", "title": "사탕요정의 춤", "label": "차이콥스키 — 사탕요정의 춤", "blurb": "호두까기 인형 2막의 '사탕요정의 춤'. 차이콥스키가 파리에서 처음 본 첼레스타의 영롱한 소리에 반해 곧바로 이 곡을 썼다고 해요.", "credit": "Free Classical Music · CC BY 3.0 (Wikimedia Commons)"}, {"id": "canon", "composer": "파헬벨", "title": "캐논 D장조", "label": "파헬벨 — 캐논 D장조", "blurb": "같은 선율을 세 대의 바이올린이 차례로 따라가는 '돌림노래' 형식. 결혼식 입장곡으로도 너무 유명하죠.", "credit": "United States Air Force Band, Strolling Strings · 퍼블릭 도메인 (Wikimedia Commons)"}, {"id": "dvorak", "composer": "드보르작", "title": "교향곡 9번 '신세계로부터' 2악장", "label": "드보르작 — 교향곡 9번 '신세계로부터' 2악장", "blurb": "드보르작이 미국에서 그리워한 고향의 노래. 2악장 주제에는 가사 'Goin' Home'이 붙어 '귀향'으로도 알려졌어요.", "credit": "Musopen 교향악단 음원 · 퍼블릭 도메인 (Wikimedia Commons)"}, {"id": "hungarian-dance5", "composer": "브람스", "title": "헝가리 무곡 5번", "label": "브람스 — 헝가리 무곡 5번", "blurb": "브람스가 헝가리 집시 음악의 선율에서 영감을 받아 만든 다섯 번째 무곡. 빠르고 열정적인 리듬이 귀를 사로잡아요.", "credit": "Fulda Symphonic Orchestra · Simon Schindler 지휘 · EFF Open Audio License (Wikimedia Commons)"}, {"id": "cancan", "composer": "오펜바흐", "title": "천국과 지옥 '캉캉'", "label": "오펜바흐 — 천국과 지옥 '캉캉'", "blurb": "'천국과 지옥' 2막의 '지옥의 갈롭'. 관객들이 너무 흥분해 극장이 난리가 났고, 훗날 파리의 물랭 루즈에서 '캉캉'으로 불리게 되었어요.", "credit": "피아노: Gnissah · CC BY-SA 3.0 (Wikimedia Commons)"}, {"id": "morning-mood", "composer": "그리그", "title": "페르 귄트 '아침의 기분'", "label": "그리그 — 페르 귄트 '아침의 기분'", "blurb": "페르 귄트가 바라보는 아프리카의 아침 풍경. 플루트의 맑은 선율이 해가 떠오르는 듯한 평화로움을 그려요.", "credit": "Musopen Symphony · 퍼블릭 도메인 (Wikimedia Commons)"}];/*__TRACKS_END__*/
-const DURATION = 6.0;
+(function (global) {
+  'use strict';
+  var DURATION = 6.0;
+  var COUNTDOWN_MS = 5000;
+  var FEEDBACK_MS = 1800;
+  var REPLAY_PENALTY = 5;
+  var Q_PER_ROUND = 5;
+  var STORAGE_KEY = 'cq.v2.state';
+  var SHARE_URL = 'https://ds3cizg7-commits.github.io/-/classic/';
 
-// Orchestra instrument ladder, high to low. 11 tiers by accuracy (%):
-// 10-question mode lands cleanly on 100 / 90 / 80 / ... / 0-10.
-const RANKS = [
-  { min: 100, emoji: '🏆', name: '지휘자 마에스트로', line: '모든 선율을 한눈에! 무대 중앙의 전설적인 귀', range: '100%' },
-  { min: 95, emoji: '👑', name: '바이올린·피아노급', line: '무대 맨 앞, 모두가 따르는 최고의 귀', range: '95~99%' },
-  { min: 90, emoji: '🎻', name: '첼로급', line: '깊은 울림까지 아는 감성파 귀', range: '90~94%' },
-  { min: 80, emoji: '🪈', name: '플루트급', line: '맑고 또렷하게 주선율을 꿰뚫는 귀', range: '80~89%' },
-  { min: 70, emoji: '🎶', name: '오보에급', line: '오케스트라 조율의 기준! 믿고 듣는 귀', range: '70~79%' },
-  { min: 60, emoji: '🎵', name: '클라리넷급', line: '부드러운 선율이 쏙 들어오는 귀', range: '60~69%' },
-  { min: 50, emoji: '🎺', name: '호른급', line: '한 번씩 멋지게 존재감 뽐내는 귀', range: '50~59%' },
-  { min: 40, emoji: '🎼', name: '바순급', line: '구석에서 묵직하게 받쳐 주는 귀', range: '40~49%' },
-  { min: 30, emoji: '🪘', name: '팀파니급', line: '웅장한 곡은 확실히 알아듣는 귀', range: '30~39%' },
-  { min: 20, emoji: '🥁', name: '심벌즈급', line: "결정적 순간에 '챙!' 깨어나는 귀", range: '20~29%' },
-  { min: 0, emoji: '🔺', name: '트라이앵글급', line: "맨 뒷줄에서 '딩!' 기다리는 귀", range: '0~19%' }
-];
-
-function rankFor(pct) {
-  const p = Math.max(0, Math.min(100, Math.round(pct)));
-  for (const r of RANKS) if (p >= r.min) return r;
-  return RANKS[RANKS.length - 1];
-}
-
-function rankForScore(score, total) {
-  if (!total) return RANKS[RANKS.length - 1];
-  return rankFor((score / total) * 100);
-}
-
-function shuffleArr(arr, rng) {
-  const r = rng || Math.random;
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(r() * (i + 1));
-    const t = a[i]; a[i] = a[j]; a[j] = t;
+  function clamp(n, lo, hi) {
+    n = Number(n);
+    if (!isFinite(n)) n = lo;
+    return Math.max(lo, Math.min(hi, n));
   }
-  return a;
-}
 
-// Show `count` questions. Each question: 4 unique options, the right answer placed at a
-// balanced position (index 0..3 spread evenly), distractors preferably by other composers.
-function buildQuiz(count, rng, tracks) {
-  const r = rng || Math.random;
-  const all = tracks || TRACKS;
-  const n = Math.min(count, all.length);
-  const picked = shuffleArr(all, r).slice(0, n);
+  function shuffle(arr, rng) {
+    var r = rng || Math.random;
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(r() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
 
-  const base = Math.floor(n / 4);
-  const rem = n % 4;
-  const pos = [];
-  for (let p = 0; p < 4; p++) for (let k = 0; k < base; k++) pos.push(p);
-  for (const e of shuffleArr([0, 1, 2, 3], r).slice(0, rem)) pos.push(e);
-  const positions = shuffleArr(pos, r);
+  // roundScore = clamp(0, 100, (correct / total) * 100 - replayCount * 5)
+  function calcRoundScore(correctCount, total, replayCount) {
+    var base = total > 0 ? (correctCount / total) * 100 : 0;
+    var raw = base - Math.max(0, replayCount || 0) * REPLAY_PENALTY;
+    return clamp(Math.round(raw), 0, 100);
+  }
 
-  return picked.map((t, qi) => {
-    const others = all.filter((x) => x.id !== t.id);
-    const otherComposer = shuffleArr(others.filter((x) => x.composer !== t.composer), r);
-    const sameComposer = shuffleArr(others.filter((x) => x.composer === t.composer), r);
-    const distractors = otherComposer.concat(sameComposer).slice(0, 3);
-    const opts = distractors.slice();
-    opts.splice(positions[qi], 0, t);
+  function difficultyAvg(tracks) {
+    if (!tracks || !tracks.length) return 1;
+    var s = 0;
+    for (var i = 0; i < tracks.length; i++) s += clamp(tracks[i].difficulty || 1, 1, 3);
+    return Math.round((s / tracks.length) * 100) / 100;
+  }
+
+  // Difficulty-weighted cumulative average: each round weighs by its average difficulty (1..3).
+  function weightedAverage(history) {
+    if (!history || !history.length) return 0;
+    var num = 0, den = 0;
+    for (var i = 0; i < history.length; i++) {
+      var h = history[i];
+      var w = clamp(h && h.difficultyAvg || 1, 1, 3);
+      num += clamp(h && h.roundScore || 0, 0, 100) * w;
+      den += w;
+    }
+    return den ? Math.round((num / den) * 100) / 100 : 0;
+  }
+
+  // Normal CDF (Abramowitz & Stegun 7.1.26)
+  function erf(x) {
+    var sign = x < 0 ? -1 : 1;
+    x = Math.abs(x);
+    var t = 1 / (1 + 0.3275911 * x);
+    var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return sign * y;
+  }
+  function normalCdf(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+
+  // Transparent, difficulty-adjusted mapping: weighted score (0..100) → percentile rank from the top
+  // (1 = top 1%, 50 = middle, 99 = bottom 1%). Centre 50, sd 20.
+  // e.g. 50 → top 50%, 60 → top 31%, 70 → top 16%, 80 → top 7%, 90 → top 2%, 100 → top 1%.
+  var PCT_CENTER = 50, PCT_SD = 20;
+  function percentileFromScore(score) {
+    var z = (clamp(score, 0, 100) - PCT_CENTER) / PCT_SD;
+    var better = normalCdf(z) * 100;
+    return clamp(Math.round(100 - better), 1, 99);
+  }
+
+  function percentileLabel(topPct) {
+    var p = clamp(Math.round(topPct), 1, 99);
+    if (p <= 50) {
+      return { half: 'top', value: p, short: '상위 ' + p + '%', headline: '당신의 클래식 음악 교양 수준은 상위 ' + p + '%입니다.' };
+    }
+    var y = 100 - p;
+    return { half: 'bottom', value: y, short: '하위 ' + y + '%', headline: '당신의 클래식 음악 교양 수준은 하위 ' + y + '%입니다.' };
+  }
+
+  // Bands by top-percentile: Top 1–10, Top 11–25, Top 26–50, Bottom 50–31 (top 51–69),
+  // Bottom 30–16 (top 70–84), Bottom 15–1 (top 85–99).
+  function bandFor(topPct) {
+    if (topPct <= 10) return 'top10';
+    if (topPct <= 25) return 'top25';
+    if (topPct <= 50) return 'top50';
+    if (topPct <= 69) return 'bottom30_50';
+    if (topPct <= 84) return 'bottom16_30';
+    return 'bottom15';
+  }
+
+  var REMARKS = {
+    top10: [
+      '베토벤이 하늘에서 흐뭇해하시겠어요!',
+      '오케스트라 단원들이 당신을 스카우트하려 할지도 몰라요!',
+      '혹시 음대 교수님이신가요? 귀가 너무 젊으세요!',
+      '심사위원석에서 기립 박수가 나올 만한 귀예요!'
+    ],
+    top25: [
+      '클래식 애호가 모임에서 회장감이에요!',
+      '라디오 클래식 채널이 당신을 단골로 기억할 겁니다.',
+      '명곡들이 "아, 이분은 알아보시네" 하고 고개를 끄덕여요!',
+      '조금만 더 다듬으면 음악회 앞줄에 앉아도 손색없어요!'
+    ],
+    top50: [
+      '교양 반열에 슬쩍 발을 올려놓으셨네요! 절반 이상은 이겼습니다.',
+      '음악회 프로그램을 읽을 줄 아는 귀예요. 꽤 괜찮습니다!',
+      '중간은 무섭다더니, 이 정도면 충분히 우쭐해도 됩니다!',
+      '다음 라운드에서 상위권을 노려 볼 만한 실력이에요.'
+    ],
+    bottom30_50: [
+      '딱 중간권! 여기서 한 걸음만 더 가면 상위권 문이 열립니다.',
+      '귀는 열심히 듣고 있는데 아직 선율이 조금 낯선가 봐요. 나쁘지 않아요!',
+      '음악회 레퍼토리를 조금만 더 외우면 금방 올라갑니다.',
+      '셔츠 단추가 하나 풀린 정도, 아주 살짝 아쉽습니다.'
+    ],
+    bottom16_30: [
+      '혹시 퀴즈 나오는데 잠깐 물 드시고 오셨나요?',
+      '명곡들이 "우리도 한 번만 더 들려주세요" 하고 아쉬워해요.',
+      '아직 귀가 잠에서 덜 깼나 봐요. 다음 라운드에서 깨워 봅시다!',
+      '베토벤도 첫 곡에서는 당신 편이었을지도 몰라요. 힘내세요!'
+    ],
+    bottom15: [
+      '이 정도면 클래식계의 다이아몬드 원석! 갈수록 반짝일 겁니다.',
+      '오늘은 귀가 쉬어 가는 날이었나 봐요. 내일은 달라질 거예요!',
+      '명곡들이 조금 서운해하지만, 다시 들으면 금세 친해집니다!',
+      '심사위원들도 첫 음악회는 다 그랬다고 다독여 줍니다.'
+    ]
+  };
+  function remarkFor(topPct, rng) {
+    var arr = REMARKS[bandFor(topPct)];
+    var r = rng ? rng() : Math.random();
+    return arr[Math.min(arr.length - 1, Math.floor(r * arr.length))];
+  }
+
+  // Sample-size confidence tiers (by total tracks answered).
+  var CONF_TIERS = [
+    { min: 50, pct: 95, label: '거의 정밀' },
+    { min: 30, pct: 90, label: '상당히 정확' },
+    { min: 20, pct: 75, label: '꽤 믿을 만함' },
+    { min: 15, pct: 60, label: '슬슬 윤곽' },
+    { min: 10, pct: 45, label: '감 잡는 중' },
+    { min: 5, pct: 25, label: '맛보기' },
+    { min: 0, pct: 0, label: '첫 도전' }
+  ];
+  function confidenceFor(tracksDone) {
+    var n = Math.max(0, tracksDone || 0);
+    for (var i = 0; i < CONF_TIERS.length; i++) {
+      var t = CONF_TIERS[i];
+      if (n >= t.min) {
+        var next = i > 0 ? CONF_TIERS[i - 1] : null;
+        return { pct: t.pct, label: t.label, nextAt: next ? next.min : null, nextPct: next ? next.pct : null, nextLabel: next ? next.label : null };
+      }
+    }
+    return { pct: 0, label: '첫 도전', nextAt: 5, nextPct: 25, nextLabel: '맛보기' };
+  }
+
+  // Pick fresh tracks (not yet played this cycle). If fewer than `count` remain, start the pool over.
+  function pickRoundTracks(all, playedIds, count, rng) {
+    var r = rng || Math.random;
+    var enabled = (all || []).filter(function (t) { return t && t.enabled !== false; });
+    var idSet = {};
+    enabled.forEach(function (t) { idSet[t.id] = true; });
+    var played = (playedIds || []).filter(function (id) { return idSet[id]; });
+    var pool = enabled.filter(function (t) { return played.indexOf(t.id) === -1; });
+    var resetCycle = false;
+    if (pool.length < count) {
+      pool = enabled.slice();
+      resetCycle = played.length > 0;
+    }
+    return { tracks: shuffle(pool, r).slice(0, Math.min(count, pool.length)), resetCycle: resetCycle };
+  }
+
+  // 4 unique options: 1 same-composer distractor when possible + 2 others; correct position random.
+  function buildQuestion(track, all, rng) {
+    var r = rng || Math.random;
+    var enabled = (all || []).filter(function (t) { return t && t.enabled !== false; });
+    var others = enabled.filter(function (t) { return t.id !== track.id; });
+    var same = shuffle(others.filter(function (t) { return t.composer === track.composer; }), r);
+    var diff = shuffle(others.filter(function (t) { return t.composer !== track.composer; }), r);
+    var picks = [];
+    if (same.length) picks.push(same[0]);
+    for (var i = 0; i < diff.length && picks.length < 3; i++) picks.push(diff[i]);
+    for (var j = 1; j < same.length && picks.length < 3; j++) picks.push(same[j]);
+    for (var k = 0; k < others.length && picks.length < 3; k++) {
+      var o = others[k];
+      if (picks.indexOf(o) === -1) picks.push(o);
+    }
+    var correct = Math.floor(r() * 4);
+    var opts = picks.slice(0, 3);
+    opts.splice(correct, 0, track);
+    return { trackId: track.id, options: opts.map(function (t) { return t.id; }), correct: correct };
+  }
+
+  function freshState() {
+    return { version: 2, playedIds: [], history: [], cycles: 0, cumulative: { weightedAvg: 0, topPct: 50 } };
+  }
+
+  function summarize(state) {
+    var h = (state && state.history) || [];
+    var tracksDone = 0;
+    for (var i = 0; i < h.length; i++) tracksDone += (h[i].total || 0);
+    var avg = weightedAverage(h);
+    var topPct = h.length ? percentileFromScore(avg) : 50;
     return {
-      trackId: t.id,
-      options: opts.map((x) => x.id),
-      correct: positions[qi]
+      rounds: h.length,
+      tracksDone: tracksDone,
+      weightedAvg: avg,
+      topPct: topPct,
+      label: percentileLabel(topPct),
+      band: bandFor(topPct),
+      conf: confidenceFor(tracksDone)
     };
-  });
-}
+  }
 
-if (typeof window !== 'undefined') {
-  window.__CQ_CORE__ = { TRACKS, DURATION, RANKS, rankFor, rankForScore, shuffleArr, buildQuiz };
-}
+  global.CQCore = {
+    DURATION: DURATION, COUNTDOWN_MS: COUNTDOWN_MS, FEEDBACK_MS: FEEDBACK_MS,
+    REPLAY_PENALTY: REPLAY_PENALTY, Q_PER_ROUND: Q_PER_ROUND, STORAGE_KEY: STORAGE_KEY, SHARE_URL: SHARE_URL,
+    clamp: clamp, shuffle: shuffle, calcRoundScore: calcRoundScore, difficultyAvg: difficultyAvg,
+    weightedAverage: weightedAverage, normalCdf: normalCdf, percentileFromScore: percentileFromScore,
+    percentileLabel: percentileLabel, bandFor: bandFor, REMARKS: REMARKS, remarkFor: remarkFor,
+    CONF_TIERS: CONF_TIERS, confidenceFor: confidenceFor, pickRoundTracks: pickRoundTracks,
+    buildQuestion: buildQuestion, freshState: freshState, summarize: summarize
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
 </script>
 
 <script id="ui">
 (function () {
   'use strict';
+  var C = window.CQCore;
   var $ = function (sel) { return document.querySelector(sel); };
   var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
 
+  var TRACKS = [];
   var byId = {};
-  TRACKS.forEach(function (t) { byId[t.id] = t; });
+  var state = C.freshState();
+  var round = null;
+  var lastResult = null;
+  var qReplay = 0;
+  var phase = 'home';
 
-  var KEY = { 10: 'cq.best.v1.10', 20: 'cq.best.v1.20' };
-
-  var state = { mode: 10, quiz: [], qi: 0, score: 0, streak: 0, bestStreak: 0, answers: [], locked: false };
   var audioEl = null;
-  var playSession = null; // { kind: 'quiz' | 'again' | 'review', trackId }
-  var progressRaf = null;
-  var loadedId = null;
-  var sessionSeq = 0;
+  var audioMode = null;
+  var audioSeq = 0;
+  var playRaf = null;
+  var playGuard = null;
+  var cdRaf = null;
+  var cdDeadline = 0;
+  var fbTimer = null;
+  var fbRaf = null;
+  var introTimers = [];
+  var introDone = true;
+  var reviewPlayingId = null;
+  var modalConfirmCb = null;
+  var lastRemark = '';
+  var toastTimer = null;
 
+  var BAND_EMOJI = { top10: '🏆', top25: '🥇', top50: '🎻', bottom30_50: '🎼', bottom16_30: '🎵', bottom15: '🎧' };
+
+  var startBtn = $('#start-btn');
+  var optionsBox = $('#options');
   var playCard = $('#play-card');
-  var playBtn = $('#play-btn');
-  var playLabel = $('#play-label');
-  var playIconPlay = $('#play-icon-play');
-  var playIconStop = $('#play-icon-stop');
+  var playStatus = $('#play-status');
   var playFill = $('#play-progress-fill');
   var playTime = $('#play-time');
-  var playHint = $('#play-hint');
+  var skipAudioBtn = $('#skip-audio');
+  var audioFallbackBtn = $('#audio-fallback');
+  var countdown = $('#countdown');
+  var cdNum = $('#cd-num');
+  var cdFill = $('#cd-fill');
+  var replayBtn = $('#replay-btn');
+  var replaySub = $('#replay-sub');
+  var replayBadge = $('#replay-badge');
+  var feedback = $('#feedback');
+  var introOverlay = $('#intro-overlay');
+  var introEq = $('#intro-eq');
+  var introHint = $('#intro-hint');
+  var introFallbackBtn = $('#intro-fallback');
+  var modal = $('#modal');
 
   /* ---------- storage ---------- */
-  function readBest(mode) {
+  function loadState() {
     try {
-      var raw = localStorage.getItem(KEY[mode]);
-      if (!raw) return null;
+      var raw = localStorage.getItem(C.STORAGE_KEY);
+      if (!raw) return C.freshState();
       var v = JSON.parse(raw);
-      if (v && typeof v.score === 'number' && typeof v.pct === 'number') return v;
-    } catch (e) {}
-    return null;
+      if (!v || v.version !== 2 || !Array.isArray(v.history)) return C.freshState();
+      v.playedIds = Array.isArray(v.playedIds) ? v.playedIds : [];
+      v.history = v.history.filter(function (h) { return h && typeof h.roundScore === 'number'; });
+      v.cycles = Number(v.cycles) || 0;
+      if (!v.cumulative) {
+        var avg = C.weightedAverage(v.history);
+        v.cumulative = { weightedAvg: avg, topPct: v.history.length ? C.percentileFromScore(avg) : 50 };
+      }
+      return v;
+    } catch (e) { return C.freshState(); }
   }
-  function writeBest(mode, value) {
-    try { localStorage.setItem(KEY[mode], JSON.stringify(value)); } catch (e) {}
-  }
-  function refreshBestUI() {
-    var modes = [10, 20].map(function (mode) { return { mode: mode, b: readBest(mode) }; });
-    modes.forEach(function (o) {
-      var el = document.getElementById('best-' + o.mode);
-      el.innerHTML = '';
-      if (!o.b) { el.textContent = '도전해 보세요'; return; }
-      var rk = rankFor(o.b.pct);
-      var r1 = document.createElement('span');
-      r1.className = 'b-rank';
-      r1.textContent = rk.emoji + ' ' + rk.name;
-      var r2 = document.createElement('span');
-      r2.className = 'b-sub';
-      r2.textContent = o.b.score + ' / ' + o.b.total + ' · ' + o.b.pct + '%';
-      el.appendChild(r1);
-      el.appendChild(r2);
-    });
-    var top = null;
-    modes.forEach(function (o) {
-      if (!o.b) return;
-      if (!top || o.b.pct > top.b.pct || (o.b.pct === top.b.pct && o.b.score > top.b.score)) top = o;
-    });
-    var box = $('#top-rank');
-    var emojiEl = $('#top-rank-emoji');
-    var nameEl = $('#top-rank-name');
-    var pctEl = $('#top-rank-pct');
-    if (!top) {
-      box.classList.add('empty');
-      emojiEl.hidden = true;
-      pctEl.hidden = true;
-      nameEl.textContent = '아직 계급이 없어요 — 첫 도전을 해 보세요!';
-      return;
-    }
-    var topRank = rankFor(top.b.pct);
-    box.classList.remove('empty');
-    emojiEl.hidden = false;
-    emojiEl.textContent = topRank.emoji;
-    nameEl.textContent = topRank.name;
-    pctEl.hidden = false;
-    pctEl.textContent = top.mode + '곡 · ' + top.b.pct + '%';
+  function saveState() {
+    try { localStorage.setItem(C.STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
-  /* ---------- screens ---------- */
+  /* ---------- screens & modal ---------- */
   function showScreen(name) {
     $$('.screen').forEach(function (s) {
       s.classList.toggle('active', s.id === 'screen-' + name);
     });
     try { window.scrollTo(0, 0); } catch (e) {}
   }
+  function openModal(opts) {
+    $('#modal-title').textContent = opts.title || '';
+    $('#modal-body').textContent = opts.body || '';
+    $('#modal-confirm').textContent = opts.confirmText || '확인';
+    $('#modal-cancel').textContent = opts.cancelText || '취소';
+    modalConfirmCb = opts.onConfirm || null;
+    modal.hidden = false;
+  }
+  function closeModal() {
+    modal.hidden = true;
+    modalConfirmCb = null;
+  }
 
-  /* ---------- audio (HTML5 <audio> real recordings) ---------- */
+  /* ---------- audio ---------- */
   function ensureAudio() {
     if (audioEl) return audioEl;
-    if (typeof Audio === 'undefined') return null;
     try {
       audioEl = new Audio();
       audioEl.preload = 'auto';
       audioEl.setAttribute('playsinline', '');
+      audioEl.setAttribute('webkit-playsinline', '');
       audioEl.addEventListener('ended', onAudioEnded);
       audioEl.addEventListener('error', onAudioError);
-      audioEl.addEventListener('waiting', onAudioWaiting);
-      audioEl.addEventListener('playing', onAudioPlaying);
-      audioEl.addEventListener('canplay', onAudioCanPlay);
       return audioEl;
-    } catch (e) {
-      audioEl = null;
-      return null;
+    } catch (e) { audioEl = null; return null; }
+  }
+  function audioSrcFor(track) {
+    return './' + String(track.audio || ('audio/' + track.id + '.mp3')).replace(/^\.?\//, '');
+  }
+  function playClip(src, mode) {
+    var a = ensureAudio();
+    audioSeq++;
+    var seq = audioSeq;
+    audioMode = mode;
+    clearTimeout(playGuard); playGuard = null;
+    if (!a) return { seq: seq, promise: Promise.reject(new Error('no-audio')) };
+    try { a.pause(); } catch (e) {}
+    a.src = src;
+    try { a.currentTime = 0; } catch (e) {}
+    try { a.load(); } catch (e) {}
+    var p;
+    try { p = a.play(); } catch (e) { p = Promise.reject(e); }
+    return { seq: seq, promise: Promise.resolve(p) };
+  }
+
+  function stopPlayRaf() {
+    if (playRaf != null) {
+      try { cancelAnimationFrame(playRaf); } catch (e) {}
+      playRaf = null;
     }
   }
-  function srcFor(track) { return './audio/' + encodeURIComponent(track.id) + '.mp3'; }
-
-  function setAttrHidden(el, hide) {
-    if (!el) return;
-    if (hide) el.setAttribute('hidden', '');
-    else el.removeAttribute('hidden');
-  }
-
-  function setQuizPlayingUI(on) {
-    if (!playCard) return;
-    playCard.classList.toggle('playing', !!on);
-    playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    playLabel.textContent = on ? '멈추기' : '6초 들어보기';
-    setAttrHidden(playIconPlay, !!on);
-    setAttrHidden(playIconStop, !on);
-    if (!on) {
-      playFill.style.width = '0%';
-      playTime.textContent = DURATION.toFixed(1) + '초';
+  function startPlayRaf() {
+    stopPlayRaf();
+    function tick() {
+      if (!audioEl) return;
+      var cur = audioEl.currentTime || 0;
+      var p = C.clamp(cur / C.DURATION, 0, 1);
+      playFill.style.width = (p * 100).toFixed(1) + '%';
+      playTime.textContent = Math.max(0, C.DURATION - cur).toFixed(1) + '초';
+      playRaf = requestAnimationFrame(tick);
     }
-    var again = $('#fb-again');
-    if (again) again.textContent = on ? '⏹ 멈추기' : '한 번 더 듣기';
-  }
-
-  function setReviewPlayingUI(trackId) {
-    $$('.rv-btn').forEach(function (btn) {
-      var on = !!trackId && btn.dataset.id === trackId;
-      btn.classList.toggle('playing', on);
-      btn.textContent = on ? '⏹ 멈추기' : '▶ 듣기';
-    });
-  }
-
-  function stopProgress() {
-    if (progressRaf != null) {
-      try { cancelAnimationFrame(progressRaf); } catch (e) {}
-      progressRaf = null;
-    }
-  }
-
-  function startProgress() {
-    stopProgress();
-    var tick = function () {
-      if (!playSession || !audioEl) return;
-      var d = (isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : DURATION;
-      var cur = Math.min(audioEl.currentTime || 0, d);
-      if (playSession.kind !== 'review') {
-        playFill.style.width = Math.round(Math.min(1, cur / DURATION) * 100) + '%';
-        playTime.textContent = cur.toFixed(1) + ' / ' + DURATION.toFixed(1) + '초';
-      }
-      if (audioEl.ended) return;
-      progressRaf = requestAnimationFrame(tick);
-    };
     tick();
   }
 
-  function resetHint() {
-    playHint.classList.remove('warn');
-    playHint.textContent = '몇 번이든 다시 들을 수 있어요.';
-  }
-
-  function stopPlayback() {
-    stopProgress();
-    sessionSeq++;
-    if (audioEl) {
-      try { audioEl.pause(); } catch (e) {}
-      try { audioEl.currentTime = 0; } catch (e) {}
-    }
-    playSession = null;
-    setQuizPlayingUI(false);
-    setReviewPlayingUI(null);
-  }
-
-  function preloadTrack(track) {
-    var a = ensureAudio();
-    if (!a || !track) return;
-    if (loadedId === track.id) return;
-    loadedId = track.id;
-    try { a.pause(); } catch (e) {}
-    a.src = srcFor(track);
-    try { a.load(); } catch (e) {}
-  }
-
-  function startPlay(track, kind) {
-    var a = ensureAudio();
-    if (!a) {
-      playHint.textContent = '이 기기에서는 소리를 낼 수 없어요. 최신 브라우저에서 다시 열어 주세요.';
-      playHint.classList.add('warn');
-      return;
-    }
-    resetHint();
-    stopPlayback();
-    var seq = sessionSeq;
-    loadedId = track.id;
-    a.src = srcFor(track);
-    try { a.load(); } catch (e) {}
-    playSession = { kind: kind, trackId: track.id };
-    if (kind === 'review') setReviewPlayingUI(track.id);
-    else setQuizPlayingUI(true);
-    playFill.style.width = '0%';
-    playTime.textContent = '0.0 / ' + DURATION.toFixed(1) + '초';
-    startProgress();
-
-    var p = null;
-    try { p = a.play(); } catch (e) { p = null; }
-    if (p && typeof p.then === 'function') {
-      p.then(function () {
-        if (seq !== sessionSeq || !playSession || playSession.trackId !== track.id) return;
-        if (playSession.kind !== 'review') resetHint();
-        startProgress();
-      }).catch(function (err) {
-        if (seq !== sessionSeq || !playSession || playSession.trackId !== track.id) return;
-        stopPlayback();
-        playHint.classList.add('warn');
-        if (err && err.name === 'NotAllowedError') {
-          playHint.textContent = '재생 버튼을 한 번 더 눌러 주세요.';
-        } else if (err && err.name === 'AbortError') {
-          resetHint();
-        } else {
-          playHint.textContent = '음원을 불러오지 못했어요. 잠시 후 다시 눌러 주세요.';
-        }
-      });
-    }
-  }
-
   function onAudioEnded() {
-    if (!playSession) return;
-    stopProgress();
-    playSession = null;
-    setQuizPlayingUI(false);
-    setReviewPlayingUI(null);
+    var mode = audioMode;
+    audioMode = null;
+    clearTimeout(playGuard); playGuard = null;
+    stopPlayRaf();
+    if (mode === 'intro') finishIntro();
+    else if (mode === 'question') onQuestionAudioDone();
+    else if (mode === 'replay') onReplayAudioDone();
+    else if (mode === 'review') setReviewPlaying(null);
   }
-
   function onAudioError() {
-    if (!playSession || !audioEl) return;
-    stopPlayback();
-    playHint.classList.add('warn');
-    playHint.textContent = '음원을 불러오지 못했어요. 잠시 후 다시 눌러 주세요.';
-  }
-
-  function onAudioWaiting() {
-    if (!playSession || playSession.kind === 'review') return;
-    playHint.classList.remove('warn');
-    playHint.textContent = '음원을 불러오는 중…';
-  }
-
-  function onAudioPlaying() {
-    if (!playSession || playSession.kind === 'review') return;
-    resetHint();
-  }
-
-  function onAudioCanPlay() {
-    if (!playSession || playSession.kind === 'review') return;
-    if (playHint.textContent === '음원을 불러오는 중…') resetHint();
-  }
-
-  function togglePlay(track, kind) {
-    if (playSession && playSession.trackId === track.id) {
-      var sameFamily = (kind === 'review') ? (playSession.kind === 'review') : (playSession.kind !== 'review');
-      if (sameFamily) { stopPlayback(); return; }
-    }
-    startPlay(track, kind);
-  }
-
-  function currentTrack() {
-    var q = state.quiz[state.qi];
-    return q ? byId[q.trackId] : null;
-  }
-
-  /* ---------- game flow ---------- */
-  function updateScoreUI() {
-    $('#q-score').textContent = '정답 ' + state.score;
-    var streakEl = $('#q-streak');
-    if (state.streak >= 2) {
-      streakEl.hidden = false;
-      streakEl.textContent = state.streak + '연속 정답';
-    } else {
-      streakEl.hidden = true;
+    var mode = audioMode;
+    if (!mode) return;
+    audioMode = null;
+    clearTimeout(playGuard); playGuard = null;
+    stopPlayRaf();
+    if (mode === 'intro') {
+      introHint.textContent = '안내 음성을 불러오지 못해 잠시 뒤 바로 시작합니다.';
+      clearIntroTimers();
+      introTimers.push(setTimeout(finishIntro, 1200));
+    } else if (mode === 'question') {
+      setPlayStatus('음원을 불러오지 못했어요. 문제는 계속 진행됩니다.');
+      playGuard = setTimeout(function () { if (phase === 'playing') onQuestionAudioDone(); }, 500);
+    } else if (mode === 'replay') {
+      playGuard = setTimeout(function () { if (phase === 'replaying') onReplayAudioDone(); }, 400);
+    } else if (mode === 'review') {
+      setReviewPlaying(null);
     }
   }
 
-  function startGame(mode) {
-    stopPlayback();
-    state = { mode: mode, quiz: buildQuiz(mode), qi: 0, score: 0, streak: 0, bestStreak: 0, answers: [], locked: false };
+  /* ---------- intro ---------- */
+  function clearIntroTimers() {
+    introTimers.forEach(function (id) { clearTimeout(id); });
+    introTimers = [];
+  }
+  function startIntro() {
+    introOverlay.hidden = false;
+    introDone = false;
+    clearIntroTimers();
+    introEq.classList.add('playing');
+    introFallbackBtn.hidden = true;
+    introHint.textContent = '';
+    // Safety max timer — intro.mp3 is ~5.95s.
+    introTimers.push(setTimeout(finishIntro, 6500));
+    var res = playClip('./audio/intro.mp3', 'intro');
+    res.promise.then(function () {
+      if (introDone) return;
+    }).catch(function (err) {
+      if (introDone) return;
+      introEq.classList.remove('playing');
+      clearIntroTimers();
+      if (err && err.name === 'NotAllowedError') {
+        introFallbackBtn.hidden = false;
+        introHint.textContent = '소리가 잠겨 있어요. 아래 버튼을 누르거나 잠시 뒤 자동으로 시작됩니다.';
+        introTimers.push(setTimeout(finishIntro, 4000));
+      } else {
+        introHint.textContent = '안내 음성을 불러오지 못해 잠시 뒤 바로 시작합니다.';
+        introTimers.push(setTimeout(finishIntro, 2500));
+      }
+    });
+  }
+  function finishIntro() {
+    if (introDone) return;
+    introDone = true;
+    clearIntroTimers();
+    audioSeq++;
+    audioMode = null;
+    try { if (audioEl) audioEl.pause(); } catch (e) {}
+    introOverlay.hidden = true;
+    startRound();
+  }
+  function retryIntroAudio() {
+    introFallbackBtn.hidden = true;
+    introEq.classList.add('playing');
+    introHint.textContent = '';
+    clearIntroTimers();
+    introTimers.push(setTimeout(finishIntro, 6500));
+    var res = playClip('./audio/intro.mp3', 'intro');
+    res.promise.catch(function () { finishIntro(); });
+  }
+
+  /* ---------- timers ---------- */
+  function clearAllTimers() {
+    clearTimeout(fbTimer); fbTimer = null;
+    cancelAnimationFrame(fbRaf); fbRaf = null;
+    cancelAnimationFrame(cdRaf); cdRaf = null;
+    clearTimeout(playGuard); playGuard = null;
+    stopPlayRaf();
+  }
+
+  /* ---------- round flow ---------- */
+  function startRound() {
+    var pick = C.pickRoundTracks(TRACKS, state.playedIds, C.Q_PER_ROUND);
+    if (!pick.tracks.length) return;
+    if (pick.resetCycle) { state.playedIds = []; saveState(); }
+    round = { tracks: pick.tracks, index: 0, answers: [], correct: 0, replays: 0 };
+    round.questions = pick.tracks.map(function (t) { return C.buildQuestion(t, TRACKS); });
+    lastResult = null;
     showScreen('quiz');
     renderQuestion();
   }
 
-  function renderQuestion() {
-    var q = state.quiz[state.qi];
-    state.locked = false;
-    setQuizPlayingUI(false);
-    $('#q-counter').textContent = (state.qi + 1) + ' / ' + state.quiz.length;
-    $('#q-fill').style.width = Math.round((state.qi / state.quiz.length) * 100) + '%';
-    updateScoreUI();
-    playFill.style.width = '0%';
-    playTime.textContent = DURATION.toFixed(1) + '초';
-    resetHint();
+  function setPlayStatus(txt) { playStatus.textContent = txt; }
 
-    var box = $('#options');
-    box.innerHTML = '';
-    q.options.forEach(function (optId, idx) {
-      var t = byId[optId];
+  function renderQuestion() {
+    clearAllTimers();
+    var q = round.questions[round.index];
+    var t = byId[q.trackId];
+    qReplay = 0;
+    phase = 'playing';
+    $('#q-counter').textContent = (round.index + 1) + ' / ' + round.tracks.length;
+    $('#q-fill').style.width = Math.round((round.index / round.tracks.length) * 100) + '%';
+    updateQuizTop();
+    feedback.hidden = true;
+    countdown.hidden = true;
+    replayBadge.hidden = true;
+    optionsBox.hidden = true;
+    optionsBox.classList.remove('locked');
+    optionsBox.innerHTML = '';
+    q.options.forEach(function (id, idx) {
+      var opt = byId[id];
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'option';
       btn.dataset.idx = String(idx);
       var num = document.createElement('span');
-      num.className = 'num';
-      num.setAttribute('aria-hidden', 'true');
-      num.textContent = String(idx + 1);
+      num.className = 'num'; num.setAttribute('aria-hidden', 'true'); num.textContent = String(idx + 1);
       var lab = document.createElement('span');
-      lab.className = 'opt-label';
-      lab.textContent = t.label;
-      btn.appendChild(num);
-      btn.appendChild(lab);
-      btn.addEventListener('click', function () { chooseOption(idx); });
-      box.appendChild(btn);
+      lab.className = 'opt-label'; lab.textContent = opt.composer + ' — ' + opt.title;
+      btn.appendChild(num); btn.appendChild(lab);
+      btn.addEventListener('click', function () { chooseOption(idx, false); });
+      optionsBox.appendChild(btn);
     });
-
-    var fb = $('#feedback');
-    fb.hidden = true;
-    fb.classList.remove('good', 'bad');
-
-    // Get the next recording ready while the player reads the question.
-    preloadTrack(byId[q.trackId]);
+    playCard.hidden = false;
+    playCard.classList.add('playing');
+    setPlayStatus('듣는 중... 집중하세요!');
+    skipAudioBtn.hidden = false;
+    audioFallbackBtn.hidden = true;
+    playFill.style.width = '0%';
+    playTime.textContent = C.DURATION.toFixed(1) + '초';
     try { window.scrollTo(0, 0); } catch (e) {}
+    startQuestionAudio(t);
   }
 
-  function chooseOption(idx) {
-    if (state.locked) return;
-    state.locked = true;
-    stopPlayback();
+  function startQuestionAudio(t) {
+    var res = playClip(audioSrcFor(t), 'question');
+    startPlayRaf();
+    playGuard = setTimeout(function () {
+      if (phase === 'playing') {
+        try { if (audioEl) audioEl.pause(); } catch (e) {}
+        audioMode = null;
+        onQuestionAudioDone();
+      }
+    }, (C.DURATION + 1.3) * 1000);
+    res.promise.catch(function (err) {
+      if (phase !== 'playing' || audioMode !== 'question') return;
+      clearTimeout(playGuard); playGuard = null;
+      stopPlayRaf();
+      audioMode = null;
+      if (err && err.name === 'NotAllowedError') {
+        audioFallbackBtn.hidden = false;
+        setPlayStatus('소리가 잠겨 있어요. 아래 [▶ 소리 재생]을 누르거나 문제를 바로 풀어 주세요.');
+        playGuard = setTimeout(function () { if (phase === 'playing') onQuestionAudioDone(); }, 900);
+      } else {
+        setPlayStatus('음원을 불러오지 못했어요. 문제는 계속 진행됩니다.');
+        playGuard = setTimeout(function () { if (phase === 'playing') onQuestionAudioDone(); }, 500);
+      }
+    });
+  }
 
-    var q = state.quiz[state.qi];
-    var track = byId[q.trackId];
-    var chosenId = q.options[idx];
-    var correct = idx === q.correct;
-    state.answers.push({ trackId: q.trackId, chosenId: chosenId, correct: correct });
-    if (correct) {
-      state.score++;
-      state.streak++;
-      if (state.streak > state.bestStreak) state.bestStreak = state.streak;
-    } else {
-      state.streak = 0;
+  function onQuestionAudioDone() {
+    if (phase !== 'playing') return;
+    clearTimeout(playGuard); playGuard = null;
+    stopPlayRaf();
+    audioMode = null;
+    try { if (audioEl) audioEl.pause(); } catch (e) {}
+    startAnswering(false);
+  }
+
+  function skipAudio() {
+    if (phase !== 'playing') return;
+    audioSeq++;
+    audioMode = null;
+    clearTimeout(playGuard); playGuard = null;
+    stopPlayRaf();
+    try { if (audioEl) audioEl.pause(); } catch (e) {}
+    onQuestionAudioDone();
+  }
+
+  function playFallbackAudio() {
+    // Only used when the browser rejected the first question clip: plays it without any -5% penalty.
+    if (phase !== 'answering') return;
+    var q = round.questions[round.index];
+    var t = byId[q.trackId];
+    cancelAnimationFrame(cdRaf); cdRaf = null;
+    countdown.hidden = true;
+    audioFallbackBtn.hidden = true;
+    playCard.hidden = false;
+    phase = 'replaying';
+    optionsBox.classList.add('locked');
+    Array.prototype.forEach.call(optionsBox.children, function (b) { b.disabled = true; });
+    playCard.classList.add('playing');
+    setPlayStatus('다시 듣는 중... 집중하세요!');
+    playFill.style.width = '0%';
+    playTime.textContent = C.DURATION.toFixed(1) + '초';
+    var res = playClip(audioSrcFor(t), 'replay');
+    startPlayRaf();
+    playGuard = setTimeout(function () {
+      if (phase === 'replaying') {
+        try { if (audioEl) audioEl.pause(); } catch (e) {}
+        audioMode = null;
+        onReplayAudioDone();
+      }
+    }, (C.DURATION + 1.3) * 1000);
+    res.promise.catch(function () {
+      if (phase !== 'replaying') return;
+      clearTimeout(playGuard); playGuard = null; stopPlayRaf(); audioMode = null;
+      playGuard = setTimeout(function () { if (phase === 'replaying') onReplayAudioDone(); }, 400);
+    });
+  }
+
+  function startAnswering(fromReplay) {
+    phase = 'answering';
+    clearTimeout(playGuard); playGuard = null;
+    stopPlayRaf();
+    audioMode = null;
+    playCard.classList.remove('playing');
+    playCard.hidden = true;
+    skipAudioBtn.hidden = true;
+    audioFallbackBtn.hidden = true;
+    optionsBox.hidden = false;
+    optionsBox.classList.remove('locked');
+    Array.prototype.forEach.call(optionsBox.children, function (b) { b.disabled = false; });
+    countdown.hidden = false;
+    countdown.classList.remove('warn', 'danger');
+    cdNum.textContent = '5';
+    cdFill.style.width = '100%';
+    updateReplayUI();
+    cdDeadline = performance.now() + C.COUNTDOWN_MS;
+    if (cdRaf != null) { cancelAnimationFrame(cdRaf); cdRaf = null; }
+    tickCountdown();
+  }
+
+  function tickCountdown() {
+    if (phase !== 'answering') return;
+    var remain = cdDeadline - performance.now();
+    if (remain <= 0) {
+      cdNum.textContent = '땡!';
+      cdFill.style.width = '0%';
+      countdown.classList.remove('warn');
+      countdown.classList.add('danger');
+      cdRaf = null;
+      chooseOption(-1, true);
+      return;
     }
-    updateScoreUI();
+    var pct = remain / C.COUNTDOWN_MS;
+    cdFill.style.width = (pct * 100).toFixed(2) + '%';
+    cdNum.textContent = String(Math.ceil(remain / 1000));
+    countdown.classList.toggle('warn', remain <= 2000 && remain > 1000);
+    countdown.classList.toggle('danger', remain <= 1000);
+    cdRaf = requestAnimationFrame(tickCountdown);
+  }
 
-    $$('#options .option').forEach(function (btn, bi) {
+  function updateReplayUI() {
+    replaySub.textContent = '한 번에 −5%p · 몇 번이든 가능 · 라운드 누적 다시 듣기 ' + round.replays + '회 (−' + (round.replays * 5) + '%p)';
+    if (qReplay > 0) {
+      replayBadge.hidden = false;
+      var txt = '다시 듣기 ' + qReplay + '회 (-' + (qReplay * 5) + '%)';
+      if (round.replays !== qReplay) txt += ' · 라운드 누적 ' + round.replays + '회 (-' + (round.replays * 5) + '%p)';
+      replayBadge.textContent = txt;
+    } else {
+      replayBadge.hidden = true;
+      replayBadge.textContent = '';
+    }
+    var pill = $('#q-replay');
+    if (round.replays > 0) {
+      pill.hidden = false;
+      pill.textContent = '다시 듣기 ' + round.replays + '회 (-' + (round.replays * 5) + '%)';
+    } else {
+      pill.hidden = true;
+    }
+  }
+
+  function doReplay() {
+    if (phase !== 'answering') return;
+    var q = round.questions[round.index];
+    var t = byId[q.trackId];
+    if (cdRaf != null) { cancelAnimationFrame(cdRaf); cdRaf = null; }
+    countdown.hidden = true;
+    qReplay++;
+    round.replays++;
+    updateReplayUI();
+    phase = 'replaying';
+    optionsBox.classList.add('locked');
+    Array.prototype.forEach.call(optionsBox.children, function (b) { b.disabled = true; });
+    playCard.hidden = false;
+    playCard.classList.add('playing');
+    setPlayStatus('다시 듣는 중... 집중하세요! (다시 듣기 ' + qReplay + '회 · −' + (qReplay * 5) + '%)');
+    playFill.style.width = '0%';
+    playTime.textContent = C.DURATION.toFixed(1) + '초';
+    var res = playClip(audioSrcFor(t), 'replay');
+    startPlayRaf();
+    playGuard = setTimeout(function () {
+      if (phase === 'replaying') {
+        try { if (audioEl) audioEl.pause(); } catch (e) {}
+        audioMode = null;
+        onReplayAudioDone();
+      }
+    }, (C.DURATION + 1.3) * 1000);
+    res.promise.catch(function () {
+      if (phase !== 'replaying') return;
+      clearTimeout(playGuard); playGuard = null; stopPlayRaf(); audioMode = null;
+      setPlayStatus('소리를 재생하지 못했어요. 잠시 뒤 다시 선택해 주세요.');
+      playGuard = setTimeout(function () { if (phase === 'replaying') onReplayAudioDone(); }, 700);
+    });
+  }
+
+  function onReplayAudioDone() {
+    if (phase !== 'replaying') return;
+    clearTimeout(playGuard); playGuard = null;
+    stopPlayRaf();
+    audioMode = null;
+    try { if (audioEl) audioEl.pause(); } catch (e) {}
+    startAnswering(true);
+  }
+
+  function updateQuizTop() {
+    $('#q-correct').textContent = '정답 ' + round.correct;
+  }
+
+  function chooseOption(idx, timedOut) {
+    if (phase !== 'answering') return;
+    phase = 'feedback';
+    if (cdRaf != null) { cancelAnimationFrame(cdRaf); cdRaf = null; }
+    countdown.hidden = true;
+    var q = round.questions[round.index];
+    var t = byId[q.trackId];
+    var correct = !timedOut && idx === q.correct;
+    round.answers.push({
+      trackId: q.trackId,
+      chosenId: timedOut ? null : q.options[idx],
+      correct: correct,
+      timedOut: !!timedOut,
+      replays: qReplay
+    });
+    if (correct) round.correct++;
+    updateQuizTop();
+    $('#q-fill').style.width = Math.round(((round.index + 1) / round.tracks.length) * 100) + '%';
+    Array.prototype.forEach.call(optionsBox.children, function (btn, bi) {
       btn.disabled = true;
+      btn.classList.remove('correct', 'wrong', 'dim');
       if (bi === q.correct) btn.classList.add('correct');
       else if (bi === idx) btn.classList.add('wrong');
       else btn.classList.add('dim');
     });
-    $('#q-fill').style.width = Math.round(((state.qi + 1) / state.quiz.length) * 100) + '%';
-
-    var fb = $('#feedback');
-    fb.hidden = false;
-    fb.classList.toggle('good', correct);
-    fb.classList.toggle('bad', !correct);
-    $('#fb-title').textContent = correct ? '정답입니다!' : '아쉽네요!';
+    feedback.hidden = false;
+    feedback.classList.toggle('good', correct);
+    feedback.classList.toggle('bad', !correct);
+    $('#fb-title').textContent = correct ? '정답!' : (timedOut ? '시간 초과!' : '오답');
     var fbCorrect = $('#fb-correct');
     if (correct) {
       fbCorrect.hidden = true;
     } else {
       fbCorrect.hidden = false;
-      fbCorrect.textContent = '정답 · ' + track.label;
+      fbCorrect.textContent = (timedOut ? '정답은 ' : '정답은 ') + t.composer + ' — ' + t.title;
     }
-    $('#fb-blurb').textContent = track.blurb;
-    $('#fb-next').textContent = (state.qi + 1 >= state.quiz.length) ? '결과 보기 →' : '다음 문제 →';
-
-    setTimeout(function () {
-      try { fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
-    }, 60);
+    $('#fb-blurb').textContent = t.blurb || '';
+    var isLast = round.index + 1 >= round.tracks.length;
+    $('#fb-next-note').textContent = isLast ? '잠시 뒤 결과를 보여 드립니다…' : '잠시 뒤 다음 문제로 자동으로 넘어갑니다…';
+    var fbFill = $('#fb-auto-fill');
+    fbFill.style.width = '100%';
+    cancelAnimationFrame(fbRaf);
+    var start = performance.now();
+    function tickFb() {
+      var p = C.clamp(1 - (performance.now() - start) / C.FEEDBACK_MS, 0, 1);
+      fbFill.style.width = (p * 100).toFixed(1) + '%';
+      if (p > 0) fbRaf = requestAnimationFrame(tickFb);
+    }
+    tickFb();
+    clearTimeout(fbTimer);
+    fbTimer = setTimeout(function () {
+      if (phase !== 'feedback') return;
+      nextQuestion();
+    }, C.FEEDBACK_MS);
+    try { feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
   }
 
-  function showResult() {
-    stopPlayback();
-    var total = state.quiz.length;
-    var pct = Math.round((state.score / total) * 100);
-    var rank = rankFor(pct);
+  function nextQuestion() {
+    clearTimeout(fbTimer); fbTimer = null;
+    cancelAnimationFrame(fbRaf); fbRaf = null;
+    if (round.index + 1 >= round.tracks.length) { finishRound(); return; }
+    round.index++;
+    renderQuestion();
+  }
 
-    var rScore = $('#r-score');
-    rScore.innerHTML = '';
-    rScore.appendChild(document.createTextNode(String(state.score)));
-    var small = document.createElement('small');
-    small.textContent = ' / ' + total;
-    rScore.appendChild(small);
-    $('#r-pct').textContent = '정답률 ' + pct + '%' + (state.bestStreak >= 2 ? '  ·  최고 ' + state.bestStreak + '연속' : '');
-    $('#r-badge').textContent = rank.emoji;
-    $('#r-rank').textContent = '당신은 ' + rank.name + '입니다!';
-    $('#r-rank-line').textContent = rank.line;
-
-    var ladder = $('#r-ladder');
-    ladder.innerHTML = '';
-    var curIdx = 0;
-    RANKS.forEach(function (r, i) {
-      var cur = r.name === rank.name;
-      if (cur) curIdx = i;
-      var li = document.createElement('li');
-      li.className = 'ladder-item' + (cur ? ' current' : '');
-      if (cur) li.setAttribute('aria-current', 'true');
-      var e = document.createElement('span');
-      e.className = 'l-e'; e.setAttribute('aria-hidden', 'true'); e.textContent = r.emoji;
-      var n = document.createElement('span');
-      n.className = 'l-name'; n.textContent = r.name;
-      var g = document.createElement('span');
-      g.className = 'l-range'; g.textContent = r.range;
-      li.appendChild(e); li.appendChild(n); li.appendChild(g);
-      ladder.appendChild(li);
-    });
-    $('#r-ladder-pos').textContent = '전체 ' + RANKS.length + '단계 가운데 위에서 ' + (curIdx + 1) + '번째 단계예요.';
-
-    var prev = readBest(state.mode);
-    var isNew = false;
-    if (!prev || pct > prev.pct || (pct === prev.pct && state.score > prev.score)) {
-      isNew = true;
-      var d = new Date();
-      var stamp = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
-      writeBest(state.mode, { score: state.score, total: total, pct: pct, at: stamp });
+  function finishRound() {
+    clearAllTimers();
+    phase = 'result';
+    audioSeq++; audioMode = null;
+    try { if (audioEl) audioEl.pause(); } catch (e) {}
+    var total = round.tracks.length;
+    var score = C.calcRoundScore(round.correct, total, round.replays);
+    var entry = {
+      roundScore: score,
+      correct: round.correct,
+      total: total,
+      replays: round.replays,
+      difficultyAvg: C.difficultyAvg(round.tracks),
+      timestamp: Date.now()
+    };
+    state.history.push(entry);
+    var playedSet = {};
+    state.playedIds.forEach(function (id) { playedSet[id] = true; });
+    round.tracks.forEach(function (t) { playedSet[t.id] = true; });
+    var enabledIds = TRACKS.map(function (t) { return t.id; });
+    var cycleCompleted = enabledIds.every(function (id) { return !!playedSet[id]; });
+    if (cycleCompleted) {
+      state.playedIds = [];
+      state.cycles = (state.cycles || 0) + 1;
+    } else {
+      state.playedIds = Object.keys(playedSet).filter(function (id) { return enabledIds.indexOf(id) !== -1; });
     }
-    $('#r-newbest').hidden = !isNew;
+    var sum = C.summarize(state);
+    state.cumulative = { weightedAvg: sum.weightedAvg, topPct: sum.topPct };
+    saveState();
+    renderResult(entry, sum, cycleCompleted);
+  }
 
-    var wrong = state.answers.filter(function (a) { return !a.correct; });
+  function countRemaining() {
+    var played = state.playedIds.filter(function (id) { return !!byId[id]; }).length;
+    return Math.max(0, TRACKS.length - played);
+  }
+
+  /* ---------- result ---------- */
+  function renderResult(entry, sum, cycleCompleted) {
+    var label = sum.label;
+    lastRemark = C.remarkFor(sum.topPct);
+    lastResult = { entry: entry, sum: sum, cycleCompleted: cycleCompleted, remark: lastRemark };
+    $('#r-badge').textContent = BAND_EMOJI[sum.band] || '🎼';
+    $('#r-band').textContent = label.short;
+    $('#r-headline').textContent = label.headline;
+    $('#r-remark').textContent = lastRemark;
+    $('#cycle-banner').hidden = !cycleCompleted;
+    if (cycleCompleted) {
+      $('#cycle-banner').textContent = '전체 ' + TRACKS.length + '곡 1회 완주! 다음 라운드부터 다시 섞어 출제됩니다';
+    }
+    var base = entry.total ? Math.round((entry.correct / entry.total) * 100) : 0;
+    var raw = base - entry.replays * C.REPLAY_PENALTY;
+    $('#r-round-score').textContent = entry.roundScore + '점';
+    $('#r-breakdown').textContent = '맞힌 수 ' + entry.correct + '/' + entry.total + ' → ' + base + '점 · 다시 듣기 ' + entry.replays + '회 → −' + (entry.replays * C.REPLAY_PENALTY) + '%p' +
+      (raw < 0 ? ' (최저 0점)' : '') + ' = 라운드 점수 ' + entry.roundScore + '점';
+    $('#r-correct').textContent = entry.correct + ' / ' + entry.total;
+    $('#r-replay-deduct').textContent = '−' + (entry.replays * C.REPLAY_PENALTY) + '%p (' + entry.replays + '회)';
+    $('#r-cum-avg').textContent = Math.round(sum.weightedAvg) + '점';
+    $('#r-cum-rounds').textContent = sum.rounds + '라운드 · ' + sum.tracksDone + '곡';
+
+    var conf = sum.conf;
+    $('#r-conf').textContent = conf.pct + '% · ' + conf.label;
+    $('#r-conf-fill').style.width = conf.pct + '%';
+    var note = '지금까지 ' + sum.tracksDone + '곡 기준';
+    if (conf.nextAt) note += ' · ' + conf.nextAt + '곡을 채우면 신뢰도 ' + conf.nextPct + '% (' + conf.nextLabel + ')';
+    else note += ' · 최고 신뢰도 구간에 도달했어요';
+    if (cycleCompleted) note += ' · 전체 ' + TRACKS.length + '곡 1회 완주!';
+    $('#r-conf-note').textContent = note;
+
     var list = $('#review-list');
     list.innerHTML = '';
-    wrong.forEach(function (a) {
-      var t = byId[a.trackId];
+    var missedCount = 0;
+    round.tracks.forEach(function (t, i) {
+      var a = round.answers[i];
+      var missed = !a || !a.correct;
+      if (missed) missedCount++;
       var row = document.createElement('div');
-      row.className = 'review-item';
-      var lab = document.createElement('span');
-      lab.className = 'rv-label';
-      lab.textContent = t.label;
+      row.className = 'review-item ' + (missed ? 'missed' : 'ok');
+      var main = document.createElement('div');
+      main.className = 'rv-main';
+      var head = document.createElement('div');
+      head.className = 'rv-head';
+      var tag = document.createElement('span');
+      tag.className = 'rv-tag';
+      tag.textContent = missed ? ((a && a.timedOut) ? '시간 초과' : '놓친 곡') : '정답';
+      var name = document.createElement('b');
+      name.className = 'rv-name';
+      name.textContent = t.composer + ' — ' + t.title;
+      head.appendChild(tag); head.appendChild(name);
+      var blurb = document.createElement('p');
+      blurb.className = 'rv-blurb';
+      blurb.textContent = t.blurb || '';
+      var meta = document.createElement('p');
+      meta.className = 'rv-meta';
+      var diffWord = t.difficulty === 3 ? '어려움' : (t.difficulty === 2 ? '보통' : '쉬움');
+      meta.textContent = (t.era ? t.era + ' · ' : '') + '난이도 ' + diffWord + (a && a.replays ? ' · 다시 듣기 ' + a.replays + '회' : '') + (a && a.correct ? ' · 정답' : '');
+      var credit = document.createElement('p');
+      credit.className = 'rv-credit';
+      credit.textContent = '출처: ' + (t.credit || 'Wikimedia Commons');
+      main.appendChild(head); main.appendChild(blurb); main.appendChild(meta); main.appendChild(credit);
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'rv-btn';
       btn.dataset.id = t.id;
       btn.textContent = '▶ 듣기';
-      btn.setAttribute('aria-label', t.label + ' 다시 듣기');
-      btn.addEventListener('click', function () { togglePlay(t, 'review'); });
-      row.appendChild(lab);
-      row.appendChild(btn);
+      btn.setAttribute('aria-label', t.composer + ' ' + t.title + ' 다시 듣기');
+      btn.addEventListener('click', function () { toggleReviewPlay(t); });
+      row.appendChild(main); row.appendChild(btn);
       list.appendChild(row);
     });
-
-    var emptyEl = $('#review-empty');
-    if (wrong.length === 0) {
-      $('#review-section').hidden = true;
-      emptyEl.hidden = false;
-      emptyEl.textContent = total >= 20
-        ? '틀린 곡이 없어요! 20곡을 모두 알아맞혔습니다. 오늘의 지휘자 마에스트로!'
-        : '틀린 곡이 없어요! ' + total + '곡을 모두 알아맞혔습니다!';
-    } else {
-      $('#review-section').hidden = false;
-      emptyEl.hidden = true;
-    }
-
+    $('#review-details').open = missedCount > 0;
     showScreen('result');
+    try { window.scrollTo(0, 0); } catch (e) {}
   }
 
-  /* ---------- credits ---------- */
-  function fillCredits() {
-    ['credit-list-home', 'credit-list-result'].forEach(function (id) {
-      var ol = document.getElementById(id);
-      if (!ol) return;
-      TRACKS.forEach(function (t) {
-        var li = document.createElement('li');
-        var b = document.createElement('b');
-        b.textContent = t.label;
-        li.appendChild(b);
-        li.appendChild(document.createTextNode(' — ' + (t.credit || '')));
-        ol.appendChild(li);
-      });
+  function setReviewPlaying(id) {
+    reviewPlayingId = id;
+    Array.prototype.forEach.call(document.querySelectorAll('.rv-btn'), function (b) {
+      var on = !!id && b.dataset.id === id;
+      b.classList.toggle('playing', on);
+      b.textContent = on ? '⏹ 멈추기' : '▶ 듣기';
     });
+  }
+  function toggleReviewPlay(t) {
+    if (audioMode === 'review' && reviewPlayingId === t.id) {
+      audioSeq++; audioMode = null;
+      clearTimeout(playGuard); playGuard = null;
+      stopPlayRaf();
+      try { if (audioEl) audioEl.pause(); } catch (e) {}
+      setReviewPlaying(null);
+      return;
+    }
+    var res = playClip(audioSrcFor(t), 'review');
+    setReviewPlaying(t.id);
+    startPlayRaf();
+    playGuard = setTimeout(function () {
+      if (audioMode === 'review') { audioMode = null; setReviewPlaying(null); }
+    }, 7500);
+    res.promise.catch(function () {
+      if (audioMode === 'review') { audioMode = null; stopPlayRaf(); setReviewPlaying(null); }
+    });
+  }
+
+  /* ---------- home ---------- */
+  function refreshHomeUI() {
+    var s = C.summarize(state);
+    var hasRecord = s.rounds > 0;
+    var box = $('#top-rank');
+    var emoji = $('#top-rank-emoji');
+    var cap = $('#top-rank-cap');
+    var name = $('#top-rank-name');
+    if (!hasRecord) {
+      box.classList.add('empty');
+      emoji.hidden = true;
+      cap.textContent = '최근 추정';
+      name.textContent = '아직 기록이 없어요 — 첫 5곡에 도전해 보세요!';
+      $('#best-conf').textContent = '–';
+      $('#best-cum').textContent = '0라운드 · 0곡';
+      $('#home-conf-fill').style.width = '0%';
+      $('#home-note').hidden = true;
+    } else {
+      box.classList.remove('empty');
+      emoji.hidden = false;
+      emoji.textContent = BAND_EMOJI[s.band] || '🎼';
+      cap.textContent = '추정 클래식 음악 교양 수준';
+      name.textContent = s.label.headline;
+      $('#best-conf').textContent = s.conf.pct + '% · ' + s.conf.label;
+      $('#best-cum').textContent = s.rounds + '라운드 · ' + s.tracksDone + '곡 · 평균 ' + Math.round(s.weightedAvg) + '점';
+      $('#home-conf-fill').style.width = s.conf.pct + '%';
+      $('#home-note').hidden = false;
+    }
+    var played = state.playedIds.filter(function (id) { return !!byId[id]; }).length;
+    $('#home-pool').textContent = TRACKS.length ? ('이번 바퀴 ' + played + ' / ' + TRACKS.length + '곡 들음') : '–';
+    updateStartButton();
+  }
+
+  function updateStartButton() {
+    var sub = startBtn.querySelector('.sub');
+    if (!TRACKS.length) {
+      startBtn.disabled = true;
+      sub.textContent = '곡 목록 불러오는 중…';
+      return;
+    }
+    startBtn.disabled = false;
+    var remaining = countRemaining();
+    if (remaining < C.Q_PER_ROUND) sub.textContent = '새 바퀴 시작 · 5곡 한 라운드 · 약 1분 30초';
+    else sub.textContent = '5곡 한 라운드 · 이번 바퀴 남은 ' + remaining + '곡 · 약 1분 30초';
+  }
+
+  function showHomeToast(txt) {
+    var el = $('#home-toast');
+    el.textContent = txt;
+    el.hidden = false;
+  }
+
+  function fillCredits() {
+    var summary = $('#credits-summary');
+    if (summary) summary.textContent = '음원 출처 (' + TRACKS.length + '곡)';
+    var ol = $('#credit-list-home');
+    ol.innerHTML = '';
+    TRACKS.forEach(function (t) {
+      var li = document.createElement('li');
+      var b = document.createElement('b');
+      b.textContent = t.composer + ' — ' + t.title;
+      li.appendChild(b);
+      li.appendChild(document.createTextNode(' — ' + (t.credit || '')));
+      ol.appendChild(li);
+    });
+  }
+
+  function loadTracks() {
+    startBtn.disabled = true;
+    startBtn.querySelector('.sub').textContent = '곡 목록 불러오는 중…';
+    $('#load-error').hidden = true;
+    fetch('./tracks.json', { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (data) {
+      var list = Array.isArray(data) ? data : (data && data.tracks) || [];
+      TRACKS = list.filter(function (t) {
+        return t && t.enabled !== false && t.id && t.composer && t.title;
+      }).map(function (t) {
+        return {
+          id: t.id, composer: t.composer, title: t.title,
+          audio: t.audio || ('audio/' + t.id + '.mp3'),
+          difficulty: C.clamp(Number(t.difficulty) || 1, 1, 3),
+          era: t.era || '', blurb: t.blurb || '', credit: t.credit || '', enabled: true
+        };
+      });
+      byId = {};
+      TRACKS.forEach(function (t) { byId[t.id] = t; });
+      if (!TRACKS.length) throw new Error('곡 목록이 비어 있어요');
+      fillCredits();
+      refreshHomeUI();
+    }).catch(function (err) {
+      $('#load-error').hidden = false;
+      $('#load-error-msg').textContent = '곡 목록(tracks.json)을 불러오지 못했어요. (' + ((err && err.message) || '오류') + ')';
+      startBtn.disabled = true;
+      startBtn.querySelector('.sub').textContent = '곡 목록을 불러온 뒤 시작할 수 있어요';
+    });
+  }
+
+  /* ---------- share ---------- */
+  function buildShareText() {
+    if (!lastResult) return '';
+    var s = lastResult.sum, e = lastResult.entry;
+    return [
+      '🎼 클래식 한 소절 퀴즈',
+      s.label.headline,
+      lastResult.remark,
+      '이번 라운드: ' + e.correct + '/' + e.total + ' 정답 · 다시 듣기 ' + e.replays + '회 (−' + (e.replays * C.REPLAY_PENALTY) + '%p) · ' + e.roundScore + '점',
+      '누적: 평균 ' + Math.round(s.weightedAvg) + '점 · ' + s.rounds + '라운드 ' + s.tracksDone + '곡 · 신뢰도 ' + s.conf.pct + '% (' + s.conf.label + ')',
+      '※ 정답률·난이도 기반 추정 백분위',
+      C.SHARE_URL
+    ].join('\n');
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function showCopyToast(txt, isError) {
+    var el = $('#copy-toast');
+    el.textContent = txt;
+    el.style.color = isError ? '#FFB8B8' : '';
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 4000);
+  }
+  function copyShare() {
+    var text = buildShareText();
+    if (!text) return;
+    var fb = $('#share-fallback');
+    var done = function () {
+      fb.hidden = true;
+      showCopyToast('결과 공유 문구를 복사했어요! 카카오톡에 붙여 넣어 보세요.', false);
+    };
+    var fail = function () {
+      fb.value = text;
+      fb.hidden = false;
+      showCopyToast('자동 복사가 막혀 있어요. 아래 문구를 길게 눌러 복사해 주세요.', true);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        if (legacyCopy(text)) done(); else fail();
+      });
+    } else if (legacyCopy(text)) {
+      done();
+    } else {
+      fail();
+    }
+  }
+
+  /* ---------- home actions ---------- */
+  function resetDialog() {
+    openModal({
+      title: '기록을 모두 지울까요?',
+      body: '지금까지의 라운드 기록, 추정 백분위, 출제 기록이 이 기기에서 모두 사라집니다.',
+      confirmText: '지우기',
+      cancelText: '취소',
+      onConfirm: function () {
+        try { localStorage.removeItem(C.STORAGE_KEY); } catch (e) {}
+        state = C.freshState();
+        refreshHomeUI();
+        showHomeToast('기록을 지웠어요. 처음부터 다시 시작해 보세요!');
+      }
+    });
+  }
+  function nextRoundDialog() {
+    var remaining = countRemaining();
+    var body = remaining >= C.Q_PER_ROUND
+      ? ('이번 바퀴 남은 곡 ' + remaining + '곡. 새 5곡으로 이어서 도전합니다. (약 1분 30초)')
+      : ('전체 ' + TRACKS.length + '곡을 한 바퀴 돌았어요. 다시 섞은 5곡으로 이어서 도전합니다. (약 1분 30초)');
+    openModal({
+      title: '다음 5곡도 도전하시겠습니까?',
+      body: body,
+      confirmText: '도전하기',
+      cancelText: '조금 쉬기',
+      onConfirm: function () { startRound(); }
+    });
+  }
+  function goHome() {
+    clearAllTimers();
+    audioSeq++; audioMode = null;
+    try { if (audioEl) audioEl.pause(); } catch (e) {}
+    setReviewPlaying(null);
+    phase = 'home';
+    refreshHomeUI();
+    showScreen('home');
   }
 
   /* ---------- events ---------- */
-  $('#start-10').addEventListener('click', function () { startGame(10); });
-  $('#start-20').addEventListener('click', function () { startGame(20); });
-
-  playBtn.addEventListener('click', function () {
-    var t = currentTrack();
-    if (t) togglePlay(t, 'quiz');
+  startBtn.addEventListener('click', function () {
+    if (!TRACKS.length || startBtn.disabled) return;
+    startIntro();
   });
-
-  $('#fb-again').addEventListener('click', function () {
-    var t = currentTrack();
-    if (t) togglePlay(t, 'again');
+  $('#intro-skip').addEventListener('click', finishIntro);
+  introFallbackBtn.addEventListener('click', retryIntroAudio);
+  skipAudioBtn.addEventListener('click', skipAudio);
+  audioFallbackBtn.addEventListener('click', playFallbackAudio);
+  replayBtn.addEventListener('click', doReplay);
+  $('#reset-btn').addEventListener('click', resetDialog);
+  $('#retry-btn').addEventListener('click', loadTracks);
+  $('#r-next').addEventListener('click', nextRoundDialog);
+  $('#r-share').addEventListener('click', copyShare);
+  $('#r-home').addEventListener('click', goHome);
+  $('#modal-cancel').addEventListener('click', closeModal);
+  $('#modal-confirm').addEventListener('click', function () {
+    var cb = modalConfirmCb;
+    closeModal();
+    if (cb) cb();
   });
-
-  $('#fb-next').addEventListener('click', function () {
-    stopPlayback();
-    if (state.qi + 1 >= state.quiz.length) {
-      showResult();
-    } else {
-      state.qi++;
-      renderQuestion();
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && audioMode === 'review') {
+      audioSeq++; audioMode = null;
+      clearTimeout(playGuard); playGuard = null;
+      stopPlayRaf();
+      try { if (audioEl) audioEl.pause(); } catch (e) {}
+      setReviewPlaying(null);
     }
   });
 
-  $('#r-again').addEventListener('click', function () { startGame(state.mode); });
-  $('#r-home').addEventListener('click', function () {
-    stopPlayback();
-    refreshBestUI();
-    showScreen('home');
-  });
-
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) stopPlayback();
-  });
-
   /* ---------- boot ---------- */
-  fillCredits();
-  refreshBestUI();
-  showScreen('home');
+  state = loadState();
+  refreshHomeUI();
+  loadTracks();
+
+  // Exposed for automated checks only.
+  window.__CQ__ = {
+    core: C,
+    getTracks: function () { return TRACKS; },
+    getState: function () { return state; },
+    getRound: function () { return round; },
+    getPhase: function () { return phase; },
+    getLastResult: function () { return lastResult; },
+    buildShareText: buildShareText
+  };
 })();
 </script>
 </body>
