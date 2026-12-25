@@ -283,7 +283,8 @@
     "era": "바로크",
     "blurb": "왕좌에 오르는 메시아를 찬양하는 웅장한 합창. 초연 당시 국왕이 기립했다는 일화로 유명해요.",
     "credit": "MIT Concert Choir · William C. Cutter 지휘 · CC BY-SA 2.0 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "handel-largo",
@@ -327,7 +328,8 @@
     "era": "고전파",
     "blurb": "복수의 불길을 부르며 최고음까지 치솟는 콜로라투라 소프라노의 정점. '지옥의 복수가 내 마음에 끓어오르네'예요.",
     "credit": "소프라노: Rachel Smith · CC BY-SA 2.5 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "beethoven-pathetique2",
@@ -360,7 +362,8 @@
     "era": "고전파",
     "blurb": "잔잔한 안단테 중 갑자기 '쾅!' 하고 오케스트라가 내지르는 곡. 졸던 귀족들을 깨우려는 장난이었다고 해요.",
     "credit": "Boston Symphony Orchestra · Serge Koussevitzky 지휘 · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "schubert-serenade",
@@ -404,7 +407,8 @@
     "era": "낭만파",
     "blurb": "쇼팽의 즉흥곡 4번. 왼손과 오른손이 4 대 3으로 엇박을 이루며 거세게 몰아치는 명곡이에요.",
     "credit": "피아노: Dario Fernandez Torre · CC BY-SA 3.0 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "chopin-revolutionary",
@@ -437,7 +441,8 @@
     "era": "낭만파",
     "blurb": "밤의 꿈 같은 사랑을 노래한 피아노 소품. 중간에 넘실대는 화려한 카덴차가 인상적이에요.",
     "credit": "피아노: Martha Goldstein · CC BY-SA 2.0 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "liszt-campanella",
@@ -459,7 +464,8 @@
     "era": "낭만파",
     "blurb": "크리스마스 발레 '호두까기 인형' 2막의 화려한 왈츠. 하프의 도입 뒤 꽃처럼 피어나는 왈츠 선율이에요.",
     "credit": "The U.S. Army Band · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "tchaikovsky-1812",
@@ -547,7 +553,8 @@
     "era": "낭만파",
     "blurb": "페르 귄트가 산속 마왕의 궁전에 숨어든 장면. 느리게 시작해 점점 빨라지며 광란으로 치닫는 곡이에요.",
     "credit": "Musopen Symphony Orchestra (Czech National Symphony Orchestra) · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "vivaldi-autumn",
@@ -635,7 +642,8 @@
     "era": "고전파",
     "blurb": "모차르트가 생애 마지막으로 남긴 진혼곡의 '눈물의 날'. 마지막 여덟 마디는 제자가 이어 완성했다고 해요.",
     "credit": "Herbert von Karajan 지휘 · Wiener Philharmoniker · Wiener Singverein (1960) · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "mozart-ave-verum",
@@ -690,7 +698,8 @@
     "era": "고전파·낭만파",
     "blurb": "나폴레옹에게 바치려다 그가 황제가 되자 헌정을 취소한 작품. 교향곡의 문을 활짝 연 웅장한 첫 악장이에요.",
     "credit": "Musopen Symphony · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "beethoven-violin-concerto",
@@ -712,7 +721,8 @@
     "era": "고전파",
     "blurb": "하이든이 갓 개발된 반음계 트럼펫을 위해 쓴 협주곡의 피날레. '따다다다- 따다다다-' 경쾌한 론도예요.",
     "credit": "Real Filharmonía de Galicia · CC BY 3.0 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "haydn-clock",
@@ -745,7 +755,8 @@
     "era": "낭만파",
     "blurb": "오케스트라가 아닌 바이올린이 먼저 숨 가쁘게 주제를 울리는 협주곡. 낭만파 바이올린 협주의 대표작이에요.",
     "credit": "Hankyung Arte Philharmonic · CC BY 3.0 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "chopin-military",
@@ -767,7 +778,8 @@
     "era": "낭만파",
     "blurb": "쇼팽의 네 발라드 중 첫 곡. 조용한 서술로 시작해 마지막엔 폭풍처럼 몰아치는 극적인 피아노 곡이에요.",
     "credit": "피아노: Frank Lévy · CC BY 4.0 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "chopin-raindrop",
@@ -800,7 +812,8 @@
     "era": "낭만파",
     "blurb": "느리고 애절한 라사우와 빠르고 격렬한 프리스카가 대비되는 곡. 만화 영화에서도 익숙한 명선율이에요.",
     "credit": "United States Navy Band · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "brahms-symphony1",
@@ -811,7 +824,8 @@
     "era": "낭만파",
     "blurb": "브람스가 20년 넘게 공들인 교향곡의 첫 악장. 묵직한 팀파니와 현의 부름 뒤에 격렬한 주제가 솟아요.",
     "credit": "Musopen Symphony Orchestra · CC0 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "brahms-hungarian-dance1",
@@ -855,7 +869,8 @@
     "era": "낭만파",
     "blurb": "차이콥스키가 생애 마지막으로 남긴 교향곡의 첫 악장. 어둡고 무거운 주제에서 격렬한 폭발로 치달아요.",
     "credit": "Musopen Symphony · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "tchaikovsky-trepak",
@@ -877,7 +892,8 @@
     "era": "낭만파",
     "blurb": "드보르자크가 미국에서 작곡한 첼로 협주곡의 첫 악장. 첼로가 호소력 있게 노래하는 웅장한 주제예요.",
     "credit": "첼로: Hans Goldstein · Milwaukee Youth Orchestra · CC BY-SA 2.0 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "smetana-vltava",
@@ -888,7 +904,8 @@
     "era": "낭만파",
     "blurb": "체코의 젖줄 몰다우 강의 흐름을 그린 교향시. 샘에서 시작해 흐르고 마침내 장엄하게 넓어져요.",
     "credit": "Musopen Symphony Orchestra · CC0 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "rimsky-bumblebee",
@@ -910,7 +927,8 @@
     "era": "낭만파",
     "blurb": "'천일야화'를 이야기하는 교향 모음곡. 바이올린이 이야기꾼 세헤라자데의 선율을 노래해요.",
     "credit": "San Francisco Symphony Orchestra · Pierre Monteux 지휘 · Naoum Blinder (바이올린) (1942) · CC0 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "rachmaninoff-pc2",
@@ -921,7 +939,8 @@
     "era": "낭만파",
     "blurb": "라흐마니노프가 우울증에서 일어서며 쓴 협주곡. 종소리 같은 육중한 피아노 화음으로 시작해요.",
     "credit": "Musopen · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "saint-saens-swan",
@@ -932,7 +951,8 @@
     "era": "낭만파",
     "blurb": "첼로가 우아하게 호수를 미끄러지는 백조를 노래하는 곡. 발레 '죽어가는 백조'로도 유명해요.",
     "credit": "첼로: Alisa Weilerstein · 피아노: Jason Yoder (2009) · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "sibelius-finlandia",
@@ -943,7 +963,8 @@
     "era": "낭만파",
     "blurb": "핀란드의 자연과 독립 염원을 그린 교향시. 격렬한 시작 뒤에 장엄한 '핀란디아 찬가' 선율이 솟아나요.",
     "credit": "Sunset taldea · CC BY-SA 4.0 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "grieg-piano-concerto",
@@ -954,7 +975,8 @@
     "era": "낭만파",
     "blurb": "피아노가 높은 음역에서 내리치는 서주로 시작하는 그리그의 협주곡. 북유럽의 시원한 바람이 느껴져요.",
     "credit": "피아노: Neal O'Doan · University of Washington Symphony Orchestra · Peter Erős 지휘 · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "elgar-nimrod",
@@ -965,7 +987,8 @@
     "era": "낭만파",
     "blurb": "엘가가 친구를 그린 변주곡 9번. 처음엔 조용히 걷다가 나중에 장엄하게 솟아오르는 곡이에요.",
     "credit": "Halle Orchestra · John Barbirolli 지휘 · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "rossini-william-tell",
@@ -976,7 +999,8 @@
     "era": "낭만파",
     "blurb": "서곡 하나에 네 장면이 담긴 대곡. 마지막 '스위스 군대의 행진'은 '따라다다다- 따라다다다-'로 누구나 알아요.",
     "credit": "United States Marine Band · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "verdi-brindisi",
@@ -987,7 +1011,8 @@
     "era": "낭만파",
     "blurb": "파티에서 모두가 잔을 들며 부르는 노래. '리비아모, 리비아모'라는 합창이 흥겨워요.",
     "credit": "Musopen 오페라 녹음 (La traviata, Act 1) · CC0 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "puccini-nessun",
@@ -998,7 +1023,8 @@
     "era": "낭만파",
     "blurb": "공주 투란도트의 마음을 얻기 위해 칼라프가 부르는 아리아. '네순 도르마'는 '아무도 잠들지 마라'라는 뜻이에요.",
     "credit": "테너: Aureliano Pertile (1927) · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "puccini-omio",
@@ -1009,7 +1035,8 @@
     "era": "낭만파",
     "blurb": "딸 라우레타가 아버지에게 사랑을 호소하는 아리아. 애절한 선율로 오페라 아리아 중 가장 사랑받아요.",
     "credit": "소프라노: Lupita Pérez Arias · CC BY 3.0 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "bizet-toreador",
@@ -1020,7 +1047,8 @@
     "era": "낭만파",
     "blurb": "투우사 에스카미요가 등장해 자랑하듯 부르는 노래. '토레아도르, 앙 가르드!' 힘찬 합창이 함께해요.",
     "credit": "Singing Sergeants · United States Air Force Band · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "strauss-blue-danube",
@@ -1031,7 +1059,8 @@
     "era": "낭만파",
     "blurb": "요한 슈트라우스 2세가 만든 왈츠의 왕. 빈 신년 음악회에서 빠지지 않는 명곡이에요.",
     "credit": "United States Marine Band · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "strauss-radetzky",
@@ -1086,7 +1115,8 @@
     "era": "근대",
     "blurb": "홀스트의 관현악 모음곡 '행성' 4번. '기쁨을 가져오는 자'라는 부제처럼 즐겁고 영웅적이에요.",
     "credit": "United States Air Force Band · 퍼블릭 도메인 (Wikimedia Commons)",
-    "enabled": true
+    "enabled": true,
+    "v": 2
   },
   {
     "id": "ravel-pavane",

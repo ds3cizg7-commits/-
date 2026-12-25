@@ -524,6 +524,49 @@ body{
   padding:10px;
 }
 
+/* ---------- flag ("이 구간 이상해요") ---------- */
+.flag-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  align-self:flex-start;
+  min-height:40px;
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid rgba(223,192,118,.36);
+  background:rgba(255,255,255,.045);
+  color:var(--muted);
+  font-family:var(--sans); font-size:14px; font-weight:700;
+  cursor:pointer; touch-action:manipulation;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .08s ease;
+}
+.flag-btn:active{ transform:scale(.97); }
+.flag-btn.on{
+  border-color:var(--gold);
+  background:rgba(223,192,118,.2);
+  color:var(--gold-hi);
+}
+.fb-flag-row{ margin-top:2px; display:flex; }
+.rv-side{ flex:0 0 auto; display:flex; flex-direction:column; align-items:stretch; gap:6px; }
+.rv-side .rv-btn{ min-width:86px; }
+.rv-side .flag-btn{ align-self:stretch; min-height:40px; padding:4px 8px; font-size:13px; }
+.flag-bar{
+  display:grid; gap:8px;
+  border:1px solid rgba(223,192,118,.3);
+  border-radius:16px;
+  padding:10px 12px;
+  background:rgba(223,192,118,.08);
+}
+.flag-bar-row{ display:flex; gap:8px; align-items:center; }
+.flag-bar .btn{ min-height:52px; font-size:16px; padding:8px 12px; flex:1; }
+.flag-clear-btn{
+  flex:0 0 auto;
+  background:none; border:none; padding:8px 10px; min-height:44px;
+  font-family:var(--sans); font-size:13.5px; color:var(--muted);
+  text-decoration:underline; text-underline-offset:3px;
+  cursor:pointer; touch-action:manipulation;
+}
+.flag-list{ margin:0; padding-left:18px; font-size:13px; line-height:1.5; color:var(--muted); }
+.flag-list li b{ color:var(--ivory); }
+
 /* ---------- overlays ---------- */
 .overlay{
   position:fixed;
@@ -671,6 +714,15 @@ body{
       <button type="button" id="retry-btn" class="btn">다시 불러오기</button>
     </div>
 
+    <div class="flag-bar" id="home-flag-bar" hidden>
+      <div class="flag-bar-row">
+        <button type="button" class="btn" id="home-flag-copy"><span id="home-flag-copy-label">이상 표시 곡 복사</span></button>
+        <button type="button" class="flag-clear-btn" id="home-flag-clear">표시 지우기</button>
+      </div>
+      <ol class="flag-list" id="home-flag-list"></ol>
+      <textarea class="share-fallback" id="home-flag-fallback" rows="5" readonly hidden aria-label="이상 표시 목록"></textarea>
+    </div>
+
     <p class="home-toast" id="home-toast" hidden></p>
 
     <p class="foot-hint">
@@ -738,6 +790,9 @@ body{
         <p class="fb-correct" id="fb-correct" hidden></p>
       </div>
       <p class="fb-blurb" id="fb-blurb"></p>
+      <div class="fb-flag-row">
+        <button type="button" class="flag-btn" id="fb-flag" aria-pressed="false">이 구간 이상해요</button>
+      </div>
       <div class="fb-auto" aria-hidden="true"><i id="fb-auto-fill"></i></div>
       <p class="fb-next-note" id="fb-next-note">잠시 뒤 다음 문제로 자동으로 넘어갑니다…</p>
     </div>
@@ -776,6 +831,14 @@ body{
       <summary>이번 라운드 해설 · 다시 듣기</summary>
       <div class="review-list" id="review-list"></div>
     </details>
+
+    <div class="flag-bar" id="result-flag-bar" hidden>
+      <div class="flag-bar-row">
+        <button type="button" class="btn" id="result-flag-copy"><span id="result-flag-copy-label">이상 표시 곡 복사</span></button>
+        <button type="button" class="flag-clear-btn" id="result-flag-clear">표시 지우기</button>
+      </div>
+      <ol class="flag-list" id="result-flag-list"></ol>
+    </div>
 
     <div class="result-actions">
       <button type="button" class="btn primary" id="r-next">
@@ -1080,6 +1143,8 @@ body{
   var modalConfirmCb = null;
   var lastRemark = '';
   var toastTimer = null;
+  var FLAG_KEY = 'cq.v2.flagged';
+  var flaggedIds = [];
 
   var BAND_EMOJI = { top10: '🏆', top25: '🥇', top50: '🎻', bottom30_50: '🎼', bottom16_30: '🎵', bottom15: '🎧' };
 
@@ -1125,6 +1190,80 @@ body{
     try { localStorage.setItem(C.STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
+  /* ---------- flagged "이 구간 이상해요" (separate key; never touches cq.v2.state) ---------- */
+  function loadFlagged() {
+    try {
+      var raw = localStorage.getItem(FLAG_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      flaggedIds = Array.isArray(arr) ? arr.filter(function (x) { return typeof x === 'string'; }) : [];
+    } catch (e) { flaggedIds = []; }
+  }
+  function saveFlagged() {
+    try { localStorage.setItem(FLAG_KEY, JSON.stringify(flaggedIds)); } catch (e) {}
+  }
+  function isFlagged(id) { return !!id && flaggedIds.indexOf(id) !== -1; }
+  function toggleFlag(id) {
+    if (!id) return;
+    if (isFlagged(id)) flaggedIds = flaggedIds.filter(function (x) { return x !== id; });
+    else flaggedIds.push(id);
+    saveFlagged();
+    refreshFlagUI();
+  }
+  function clearFlagged() {
+    flaggedIds = [];
+    saveFlagged();
+    refreshFlagUI();
+  }
+  function buildFlagText() {
+    var lines = ['클래식 퀴즈 구간 수정 요청:'];
+    flaggedIds.forEach(function (id) {
+      var t = byId[id];
+      lines.push('- ' + id + (t ? ' (' + t.composer + ' — ' + t.title + ')' : ''));
+    });
+    return lines.join('\n');
+  }
+  function paintFlagBtn(btn, id) {
+    if (!btn) return;
+    var on = isFlagged(id);
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '이상 표시됨 ✓' : '이 구간 이상해요';
+  }
+  function renderFlagBar(barSel, listSel, copyLabelSel) {
+    var bar = $(barSel); if (!bar) return;
+    var n = flaggedIds.length;
+    if (!n) { bar.hidden = true; return; }
+    bar.hidden = false;
+    var lab = $(copyLabelSel);
+    if (lab) lab.textContent = '이상 표시 곡 ' + n + '개 복사';
+    var list = $(listSel);
+    if (list) {
+      list.innerHTML = '';
+      flaggedIds.forEach(function (id) {
+        var t = byId[id];
+        var li = document.createElement('li');
+        var b = document.createElement('b');
+        b.textContent = t ? (t.composer + ' — ' + t.title) : id;
+        li.appendChild(b);
+        li.appendChild(document.createTextNode(' · ' + id));
+        list.appendChild(li);
+      });
+    }
+  }
+  function refreshFlagUI() {
+    renderFlagBar('#result-flag-bar', '#result-flag-list', '#result-flag-copy-label');
+    renderFlagBar('#home-flag-bar', '#home-flag-list', '#home-flag-copy-label');
+    Array.prototype.forEach.call(document.querySelectorAll('.rv-flag'), function (b) {
+      paintFlagBtn(b, b.dataset.id);
+    });
+    if (phase === 'feedback' && round) {
+      var q = round.questions[round.index];
+      paintFlagBtn($('#fb-flag'), q ? q.trackId : '');
+    } else {
+      paintFlagBtn($('#fb-flag'), '');
+    }
+  }
+
   /* ---------- screens & modal ---------- */
   function showScreen(name) {
     $$('.screen').forEach(function (s) {
@@ -1159,7 +1298,10 @@ body{
     } catch (e) { audioEl = null; return null; }
   }
   function audioSrcFor(track) {
-    return './' + String(track.audio || ('audio/' + track.id + '.mp3')).replace(/^\.?\//, '');
+    var src = './' + String(track.audio || ('audio/' + track.id + '.mp3')).replace(/^\.?\//, '');
+    var v = Number(track.v) || 0;
+    if (v > 1 && src.indexOf('?') === -1) src += '?v=' + v;
+    return src;
   }
   function playClip(src, mode) {
     var a = ensureAudio();
@@ -1563,6 +1705,7 @@ body{
       fbCorrect.textContent = (timedOut ? '정답은 ' : '정답은 ') + t.composer + ' — ' + t.title;
     }
     $('#fb-blurb').textContent = t.blurb || '';
+    paintFlagBtn($('#fb-flag'), t.id);
     var isLast = round.index + 1 >= round.tracks.length;
     $('#fb-next-note').textContent = isLast ? '잠시 뒤 결과를 보여 드립니다…' : '잠시 뒤 다음 문제로 자동으로 넘어갑니다…';
     var fbFill = $('#fb-auto-fill');
@@ -1692,6 +1835,8 @@ body{
       credit.className = 'rv-credit';
       credit.textContent = '출처: ' + (t.credit || 'Wikimedia Commons');
       main.appendChild(head); main.appendChild(blurb); main.appendChild(meta); main.appendChild(credit);
+      var side = document.createElement('div');
+      side.className = 'rv-side';
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'rv-btn';
@@ -1699,11 +1844,18 @@ body{
       btn.textContent = '▶ 듣기';
       btn.setAttribute('aria-label', t.composer + ' ' + t.title + ' 다시 듣기');
       btn.addEventListener('click', function () { toggleReviewPlay(t); });
-      row.appendChild(main); row.appendChild(btn);
+      var flagBtn = document.createElement('button');
+      flagBtn.type = 'button';
+      flagBtn.className = 'flag-btn rv-flag';
+      flagBtn.dataset.id = t.id;
+      flagBtn.addEventListener('click', function () { toggleFlag(t.id); });
+      side.appendChild(btn); side.appendChild(flagBtn);
+      row.appendChild(main); row.appendChild(side);
       list.appendChild(row);
     });
     $('#review-details').open = missedCount > 0;
     showScreen('result');
+    refreshFlagUI();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
@@ -1817,6 +1969,7 @@ body{
         return {
           id: t.id, composer: t.composer, title: t.title,
           audio: t.audio || ('audio/' + t.id + '.mp3'),
+          v: Number(t.v) || 0,
           difficulty: C.clamp(Number(t.difficulty) || 1, 1, 3),
           era: t.era || '', blurb: t.blurb || '', credit: t.credit || '', enabled: true
         };
@@ -1824,6 +1977,7 @@ body{
       byId = {};
       TRACKS.forEach(function (t) { byId[t.id] = t; });
       if (!TRACKS.length) throw new Error('곡 목록이 비어 있어요');
+      refreshFlagUI();
       fillCredits();
       refreshHomeUI();
     }).catch(function (err) {
@@ -1847,6 +2001,44 @@ body{
       '※ 정답률·난이도 기반 추정 백분위',
       C.SHARE_URL
     ].join('\n');
+  }
+  function copyFlagged(src) {
+    if (!flaggedIds.length) return;
+    var text = buildFlagText();
+    var isHome = src === 'home';
+    var fb = isHome ? $('#home-flag-fallback') : $('#share-fallback');
+    var done = function () {
+      if (fb) fb.hidden = true;
+      if (isHome) showHomeToast('이상 표시 목록을 복사했어요! 채팅에 붙여 넣어 주세요.');
+      else showCopyToast('이상 표시 목록을 복사했어요! 채팅에 붙여 넣어 주세요.', false);
+    };
+    var fail = function () {
+      if (fb) { fb.value = text; fb.hidden = false; }
+      if (isHome) showHomeToast('자동 복사가 막혀 있어요. 아래 칸의 문구를 길게 눌러 복사해 주세요.');
+      else showCopyToast('자동 복사가 막혀 있어요. 아래 칸의 문구를 길게 눌러 복사해 주세요.', true);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        if (legacyCopy(text)) done(); else fail();
+      });
+    } else if (legacyCopy(text)) {
+      done();
+    } else {
+      fail();
+    }
+  }
+  function clearFlagDialog() {
+    if (!flaggedIds.length) return;
+    openModal({
+      title: '이상 표시를 모두 지울까요?',
+      body: '표시해 둔 곡 ' + flaggedIds.length + '개가 이 기기에서 지워집니다. 점수·기록(cq.v2.state)은 그대로 유지됩니다.',
+      confirmText: '지우기',
+      cancelText: '취소',
+      onConfirm: function () {
+        clearFlagged();
+        showHomeToast('이상 표시를 지웠어요.');
+      }
+    });
   }
   function legacyCopy(text) {
     try {
@@ -1948,6 +2140,15 @@ body{
   $('#r-next').addEventListener('click', nextRoundDialog);
   $('#r-share').addEventListener('click', copyShare);
   $('#r-home').addEventListener('click', goHome);
+  $('#fb-flag').addEventListener('click', function () {
+    if (phase !== 'feedback' || !round) return;
+    var q = round.questions[round.index];
+    if (q) toggleFlag(q.trackId);
+  });
+  $('#result-flag-copy').addEventListener('click', function () { copyFlagged('result'); });
+  $('#home-flag-copy').addEventListener('click', function () { copyFlagged('home'); });
+  $('#result-flag-clear').addEventListener('click', clearFlagDialog);
+  $('#home-flag-clear').addEventListener('click', clearFlagDialog);
   $('#modal-cancel').addEventListener('click', closeModal);
   $('#modal-confirm').addEventListener('click', function () {
     var cb = modalConfirmCb;
@@ -1969,7 +2170,9 @@ body{
 
   /* ---------- boot ---------- */
   state = loadState();
+  loadFlagged();
   refreshHomeUI();
+  refreshFlagUI();
   loadTracks();
 
   // Exposed for automated checks only.
@@ -1980,7 +2183,10 @@ body{
     getRound: function () { return round; },
     getPhase: function () { return phase; },
     getLastResult: function () { return lastResult; },
-    buildShareText: buildShareText
+    buildShareText: buildShareText,
+    getFlagged: function () { return flaggedIds.slice(); },
+    toggleFlag: toggleFlag,
+    buildFlagText: buildFlagText
   };
 })();
 </script>
