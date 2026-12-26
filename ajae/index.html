@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f59e0b">
-<meta name="description" content="20초 안에 아재개그를 맞히고 연승에 도전하는 퀴즈! 왕암동 척척박사 김무섭이 엄선한 검증 알짜 아재개그 290개, 1,000개까지 계속 업데이트합니다. 답을 처음 치는 순간 10초가 더 주어집니다.">
+<meta name="description" content="20초 안에 아재개그를 맞히고 연승에 도전하는 퀴즈! 왕암동 척척박사 김무섭이 엄선한 검증 알짜 아재개그 290개, 1,000개까지 계속 업데이트합니다. 답을 입력하거나 말하기 시작하면 10초가 더 주어지고, 비슷한 발음도 정답으로 인정합니다.">
 <link rel="canonical" href="https://ds3cizg7-commits.github.io/-/ajae/">
 <meta property="og:title" content="왕암동 척척박사 김무섭의 아재개그 도전">
 <meta property="og:description" content="20초 안에 아재개그 몇 연승 하실 수 있나요? 검증 알짜 290개로 도전해 보세요!">
@@ -258,6 +258,9 @@ body{
 .btn-ghost{ background:var(--cream); color:var(--ink); }
 .btn-xl{ width:100%; font-size:27px; min-height:64px; }
 .btn-answer{ width:98px; flex:none; font-size:23px; min-height:58px; padding:0 8px; }
+.btn-answer.ready{ animation:readypulse 1.05s ease-in-out infinite; }
+@keyframes readypulse{ 0%,100%{ box-shadow:0 5px 0 var(--ink), 0 0 0 0 rgba(255,215,94,.95); } 50%{ box-shadow:0 5px 0 var(--ink), 0 0 0 7px rgba(255,215,94,0); } }
+.btn-answer.ready:active{ animation:none; }
 
 /* ── play ── */
 .play-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; }
@@ -371,6 +374,38 @@ body{
 @keyframes shake{ 0%,100%{ transform:translateX(0); } 20%{ transform:translateX(-7px); } 40%{ transform:translateX(7px); } 60%{ transform:translateX(-5px); } 80%{ transform:translateX(4px); } }
 .input-msg{ margin:8px 2px 0; min-height:22px; font-size:16px; font-weight:800; color:var(--red-dk); line-height:1.3; }
 .input-msg.ok{ color:var(--green); }
+.mic-btn{
+  width:100%;
+  margin-top:10px;
+  min-height:48px;
+  font-family:var(--jua);
+  font-weight:400;
+  font-size:20px;
+  line-height:1.2;
+  color:var(--cream);
+  background:var(--board);
+  border:3px solid var(--ink);
+  border-radius:14px;
+  box-shadow:0 4px 0 var(--ink);
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  padding:6px 12px;
+  transition:transform .07s ease, box-shadow .07s ease, background .15s ease;
+}
+.mic-btn:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--ink); }
+.mic-btn:focus-visible{ outline:4px solid var(--blue); outline-offset:2px; }
+.mic-btn.listening{
+  background:var(--red);
+  color:#fff;
+  animation:micpulse .9s ease-in-out infinite;
+}
+@keyframes micpulse{
+  0%,100%{ box-shadow:0 4px 0 var(--ink), 0 0 0 0 rgba(210,47,39,.6); background:var(--red); }
+  50%{ box-shadow:0 4px 0 var(--ink), 0 0 0 10px rgba(210,47,39,0); background:#B3211B; }
+}
+.mic-msg{ margin:8px 2px 0; font-size:15.5px; font-weight:800; color:var(--blue-dk); line-height:1.35; text-align:center; }
+.mic-msg:empty{ margin-top:0; }
+.mic-msg.err{ color:var(--red-dk); }
 
 /* ── result cards ── */
 .result-card{
@@ -397,6 +432,17 @@ body{
 .result-sub{ margin:0; font-family:var(--jua); font-size:23px; color:var(--ink); }
 .result-q{ margin:4px 0 0; font-size:18px; font-weight:700; color:var(--ink-2); line-height:1.4; }
 .result-a{ margin:0; font-family:var(--jua); font-weight:400; font-size:36px; line-height:1.25; color:var(--ink); background:var(--gold); border:3px solid var(--ink); border-radius:14px; padding:4px 18px; max-width:100%; }
+.fuzzy-note{
+  margin:2px 0 0;
+  font-size:16.5px;
+  font-weight:800;
+  color:var(--blue-dk);
+  background:rgba(27,84,179,.1);
+  border:2px dashed var(--blue);
+  border-radius:12px;
+  padding:6px 12px;
+  line-height:1.35;
+}
 .result-streak{ margin:2px 0 6px; font-family:var(--dohyeon); font-weight:400; font-size:34px; color:var(--red); line-height:1.15; }
 .auto-bar{ width:100%; height:8px; background:rgba(35,28,61,.14); border-radius:6px; overflow:hidden; margin-top:2px; }
 .auto-bar > div{ height:100%; width:100%; background:var(--green); border-radius:6px; }
@@ -552,7 +598,7 @@ body{
     </div>
 
     <div class="home-foot">
-      <p class="rule-hint">한 문제에 <b>20초</b>, 답을 처음 치는 순간 <b>+10초 연장</b>!<br>틀리거나 시간이 다 되면 연승 끝.</p>
+      <p class="rule-hint">한 문제에 <b>20초</b>, 입력·말하기 시작하면 <b>+10초 연장</b>! (비슷한 발음도 정답 인정)<br>틀리거나 시간이 다 되면 연승 끝.</p>
       <button id="resetSeenBtn" class="text-btn" type="button">출제 기록 초기화</button>
     </div>
   </main>
@@ -584,6 +630,8 @@ body{
         <input id="ansInput" class="ans-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="답을 입력하세요" aria-label="답 입력">
         <button id="submitBtn" class="btn btn-primary btn-answer" type="button">확인</button>
       </div>
+      <button id="micBtn" class="mic-btn" type="button" aria-pressed="false">🎤 말로 답하기</button>
+      <p class="mic-msg" id="micMsg" role="status" aria-live="polite"></p>
       <p class="input-msg" id="playFlagMsg" role="status" aria-live="polite"></p>
     </div>
   </main>
@@ -595,6 +643,7 @@ body{
       <p class="result-sub">정답!</p>
       <p class="result-q" id="correctQ"></p>
       <p class="result-a" id="correctA"></p>
+      <p class="fuzzy-note" id="correctFuzzy" hidden></p>
       <p class="result-streak" id="correctStreak">1연승!</p>
       <button id="nextBtn" class="btn btn-primary btn-xl" type="button">다음 문제 →</button>
       <div class="auto-bar" aria-hidden="true"><div id="autoFill"></div></div>
@@ -716,7 +765,7 @@ function kstToday(){
   }
 }
 
-/* ── answer matching ── */
+/* ── answer matching (pure: unit-tested in Node by work/ajae-gag/test_jamo.js) ── */
 var TRAIL_ENDINGS = ['입니다','이에요','예요','이야','에요','이요','요','야','임','함','죠','지','다'];
 var PARTICLES = ['에서','으로','에게','까지','부터','은','는','이','가','을','를','의','에','도','만','와','과','로'];
 function stripEndings(t){
@@ -734,19 +783,21 @@ function stripEndings(t){
   }
   return t;
 }
-function normAnswer(s){
+function normLoose(s){
   var t = String(s == null ? '' : s).normalize('NFKC').toLowerCase();
-  t = t.replace(/[\s?!.~,"'\u201C\u201D\u2018\u2019()\[\]{}·…\-_/\\:;]/g, '');
-  t = stripEndings(t);
-  return t;
+  return t.replace(/[\s?!.~,"'\u201C\u201D\u2018\u2019()\[\]{}·…\-_/\\:;]/g, '');
+}
+function normAnswer(s){
+  return stripEndings(normLoose(s));
 }
 var KEYMAP = new Map();
+var ALL_ANSWER_KEYS = new Set();   /* every normalized answer/accept in the dataset — cross-joke fuzzy guard */
 JOKES.forEach(function(j){
   var arr = [j.a].concat(j.accept || []);
   var set = new Set();
   for(var i=0;i<arr.length;i++){
     var k = normAnswer(arr[i]);
-    if(k) set.add(k);
+    if(k){ set.add(k); ALL_ANSWER_KEYS.add(k); }
   }
   KEYMAP.set(j.id, set);
 });
@@ -763,6 +814,87 @@ function matches(raw, joke){
   }
   return false;
 }
+
+/* ── Korean Jamo phonetic similarity (forgives voice-input / spelling near-misses) ──
+   Each Hangul syllable becomes 3 slots (초성·중성·종성; 종성 0 = 받침 없음) and a non-Hangul
+   character is one slot of its own; Levenshtein distance over the slots gives the similarity.
+   e.g. 천도복사↔천도복숭아 80.0% · 경찰안자↔경찰앉아 83.3% · 열바디↔열바다 88.9% · 눈물↔콧물 50.0%.
+   Thresholds by target Hangul-syllable length: 1 syllable exact only · 2 → 83% (one slot off) ·
+   3+ → 75%. Input syllable count must be within ±1 of the target, partial substrings never pass,
+   and an input that is another joke's exact answer is never fuzzy-accepted. */
+var JAMO_THRESH_2 = 0.83;
+var JAMO_THRESH_3 = 0.75;
+function hangulSyllables(s){
+  var n = 0;
+  for(var i=0;i<s.length;i++){
+    var c = s.charCodeAt(i);
+    if(c >= 0xAC00 && c <= 0xD7A3) n++;
+  }
+  return n;
+}
+function jamoSlots(s){
+  var out = [];
+  for(var i=0;i<s.length;i++){
+    var c = s.charCodeAt(i);
+    if(c >= 0xAC00 && c <= 0xD7A3){
+      var n = c - 0xAC00;
+      out.push(n / 588 | 0);                    /* 초성 0..18 */
+      out.push(100 + ((n % 588) / 28 | 0));     /* 중성 0..20 */
+      out.push(200 + (n % 28));                 /* 종성 0..27 (0 = 받침 없음) */
+    }else{
+      out.push(1000 + c);                       /* digits / Latin / other: literal slot */
+    }
+  }
+  return out;
+}
+function jamoDistance(a, b){
+  var n = a.length, m = b.length, i, j;
+  if(!n) return m;
+  if(!m) return n;
+  var prev = new Array(m + 1), cur = new Array(m + 1), tmp;
+  for(j=0;j<=m;j++) prev[j] = j;
+  for(i=1;i<=n;i++){
+    cur[0] = i;
+    for(j=1;j<=m;j++){
+      var cost = (a[i-1] === b[j-1]) ? 0 : 1;
+      var v = prev[j] + 1;
+      if(cur[j-1] + 1 < v) v = cur[j-1] + 1;
+      if(prev[j-1] + cost < v) v = prev[j-1] + cost;
+      cur[j] = v;
+    }
+    tmp = prev; prev = cur; cur = tmp;
+  }
+  return prev[m];
+}
+function jamoSimilarity(a, b){
+  var A = jamoSlots(a), B = jamoSlots(b);
+  var maxLen = Math.max(A.length, B.length);
+  if(!maxLen) return 0;
+  return 1 - jamoDistance(A, B) / maxLen;
+}
+/* Exact/normalized/accept/particle match first; if that fails, try Jamo similarity.
+   Returns { ok: boolean, fuzzy: boolean }. */
+function checkAnswer(raw, joke){
+  if(matches(raw, joke)) return { ok: true, fuzzy: false };
+  var key = normAnswer(raw);
+  if(!key) return { ok: false, fuzzy: false };
+  var inSyl = hangulSyllables(key);
+  if(inSyl < 2) return { ok: false, fuzzy: false };               /* empty / single jamo / single syllable: exact only */
+  if(ALL_ANSWER_KEYS.has(key)) return { ok: false, fuzzy: false }; /* another joke's exact answer: never fuzzy-accept */
+  var arr = [joke.a].concat(joke.accept || []);
+  for(var i=0;i<arr.length;i++){
+    var cand = normLoose(arr[i]);   /* keep the candidate's real spelling (normAnswer would strip a '다' ending) */
+    if(!cand) continue;
+    var tSyl = hangulSyllables(cand);
+    if(tSyl < 2) continue;                                       /* 1-syllable targets: exact only */
+    if(Math.abs(inSyl - tSyl) > 1) continue;                     /* length gate (±1 syllable) */
+    if(cand.indexOf(key) !== -1 || key.indexOf(cand) !== -1) continue; /* partial word, not a mishearing */
+    var thr = (tSyl === 2) ? JAMO_THRESH_2 : JAMO_THRESH_3;
+    if(jamoSimilarity(key, cand) >= thr) return { ok: true, fuzzy: true };
+  }
+  return { ok: false, fuzzy: false };
+}
+/* ── end answer matching ── */
 
 /* ── sound (Web Audio API) ── */
 var soundOn = readRaw(KEYS.sound) !== '0';
@@ -836,7 +968,8 @@ var startBtn = $('startBtn'), resetSeenBtn = $('resetSeenBtn');
 var playStreak = $('playStreak'), playToday = $('playToday'), playRemain = $('playRemain');
 var timerWrap = $('timerWrap'), timerNum = $('timerNum'), timerFill = $('timerFill'), bonusToast = $('bonusToast');
 var qnum = $('qnum'), qtext = $('qtext'), ansInput = $('ansInput'), submitBtn = $('submitBtn'), playFlagBtn = $('playFlagBtn'), playFlagMsg = $('playFlagMsg');
-var correctQ = $('correctQ'), correctA = $('correctA'), correctStreak = $('correctStreak'), nextBtn = $('nextBtn'), autoFill = $('autoFill'), correctFlagBtn = $('correctFlagBtn'), correctFlagMsg = $('correctFlagMsg');
+var micBtn = $('micBtn'), micMsg = $('micMsg');
+var correctQ = $('correctQ'), correctA = $('correctA'), correctFuzzy = $('correctFuzzy'), correctStreak = $('correctStreak'), nextBtn = $('nextBtn'), autoFill = $('autoFill'), correctFlagBtn = $('correctFlagBtn'), correctFlagMsg = $('correctFlagMsg');
 var wrongCard = $('wrongCard'), wrongBig = $('wrongBig'), wrongCause = $('wrongCause'), wrongQ = $('wrongQ'), wrongA = $('wrongA'), wrongYours = $('wrongYours'), wrongCheer = $('wrongCheer');
 var wrongFinal = $('wrongFinal'), wrongToday = $('wrongToday'), wrongBest = $('wrongBest'), retryBtn = $('retryBtn'), wrongHomeBtn = $('wrongHomeBtn'), wrongFlagBtn = $('wrongFlagBtn'), wrongFlagMsg = $('wrongFlagMsg'), wrongFlagLink = $('wrongFlagLink');
 var doneTitle = $('doneTitle'), doneToday = $('doneToday'), doneBest = $('doneBest'), doneResetBtn = $('doneResetBtn'), doneHomeBtn = $('doneHomeBtn'), doneFlagLink = $('doneFlagLink');
@@ -1083,6 +1216,7 @@ function startGame(){
 function nextQuestion(){
   unlockAudio();
   clearAuto();
+  abortListening();
   cancelAnimationFrame(state.raf);
   var joke = pickNextJoke();
   if(!joke){ showDone(); return; }
@@ -1096,6 +1230,9 @@ function nextQuestion(){
   qtext.textContent = joke.q;
   ansInput.value = '';
   ansInput.classList.remove('shake');
+  micMsg.textContent = '';
+  micMsg.classList.remove('err');
+  submitBtn.classList.remove('ready');
   playFlagMsg.textContent = '';
   playFlagMsg.classList.remove('ok');
   resetFlagButton(playFlagBtn, playFlagMsg, playFlagBtn.dataset);
@@ -1111,6 +1248,7 @@ function nextQuestion(){
 }
 function submitAnswer(){
   if(state.phase !== 'play' || !state.current) return;
+  abortListening();
   var raw = ansInput.value.trim();
   if(raw.length === 0){
     playFlagMsg.textContent = '답을 입력해 주세요';
@@ -1122,11 +1260,13 @@ function submitAnswer(){
     try{ ansInput.focus(); }catch(e){}
     return;
   }
-  if(matches(raw, state.current)) handleCorrect();
+  var res = checkAnswer(raw, state.current);
+  if(res.ok) handleCorrect(res.fuzzy);
   else handleWrong(raw);
 }
-function handleCorrect(){
+function handleCorrect(fuzzy){
   unlockAudio();
+  abortListening();
   cancelAnimationFrame(state.raf);
   state.phase = 'correct';
   state.streak++;
@@ -1135,6 +1275,13 @@ function handleCorrect(){
 
   correctQ.textContent = state.current.q;
   correctA.textContent = state.current.a;
+  if(fuzzy){
+    correctFuzzy.hidden = false;
+    correctFuzzy.textContent = '비슷하게 맞히셨어요! (원래 답: ' + state.current.a + ')';
+  }else{
+    correctFuzzy.hidden = true;
+    correctFuzzy.textContent = '';
+  }
   correctStreak.textContent = state.streak + '연승!';
   correctFlagMsg.textContent = '';
   correctFlagMsg.classList.remove('ok');
@@ -1157,6 +1304,7 @@ function handleCorrect(){
 }
 function handleTimeout(){
   if(state.phase !== 'play') return;
+  abortListening();
   cancelAnimationFrame(state.raf);
   state.phase = 'wrong';
   sndBuzz();
@@ -1164,6 +1312,7 @@ function handleTimeout(){
 }
 function handleWrong(raw){
   unlockAudio();
+  abortListening();
   cancelAnimationFrame(state.raf);
   state.phase = 'wrong';
   sndBuzz();
@@ -1206,6 +1355,7 @@ function endStreak(cause, raw){
 }
 function showDone(){
   clearAuto();
+  abortListening();
   cancelAnimationFrame(state.raf);
   state.phase = 'idle';
   state.streak = 0;
@@ -1218,6 +1368,7 @@ function showDone(){
 }
 function goHome(){
   clearAuto();
+  abortListening();
   cancelAnimationFrame(state.raf);
   state.phase = 'idle';
   state.streak = 0;
@@ -1280,6 +1431,117 @@ function toggleSound(){
   if(soundOn){ getAC(); sndBlip(); }
 }
 
+/* ── voice answer (Web Speech API · 🎤 말로 답하기) ──
+   Settings: ko-KR, interimResults, maxAlternatives 1, continuous false. Interim/final speech
+   fills the answer box live; on end the text stays so the user can tap 확인 or fix a typo.
+   Never auto-submits. Missing API (KakaoTalk in-app / Pickle WebView) & permission errors show
+   a friendly Korean hint and typing keeps working. */
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+var rec = null;
+var listening = false;
+var recErrored = false;
+var MIC_IDLE_TEXT = '🎤 말로 답하기';
+var MIC_LISTEN_TEXT = '듣는 중… (다시 누르면 정지)';
+var MIC_UNSUPPORTED = "이 화면에선 음성 인식이 안 돼요. 크롬·사파리로 열면 '말로 답하기'가 돼요!";
+var MIC_READY_MSG = '들었어요! 확인 버튼을 눌러 주세요';
+function setMicUI(on){
+  listening = !!on;
+  micBtn.classList.toggle('listening', !!on);
+  micBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  micBtn.textContent = on ? MIC_LISTEN_TEXT : MIC_IDLE_TEXT;
+}
+function showMicMsg(text, isErr){
+  micMsg.textContent = text || '';
+  micMsg.classList.toggle('err', !!isErr);
+}
+function cleanTranscript(t){
+  return String(t == null ? '' : t).replace(/\s+/g, ' ').trim().replace(/[\s.!?,~"'\u201C\u201D\u2018\u2019]+$/g, '');
+}
+function micErrorHint(code){
+  if(code === 'not-allowed' || code === 'service-not-allowed') return '마이크 권한을 허용해 주세요';
+  if(code === 'no-speech') return '소리가 안 들렸어요. 다시 눌러 보세요';
+  if(code === 'audio-capture') return '마이크를 찾을 수 없어요. 마이크를 확인해 주세요';
+  if(code === 'network') return '음성 인식 서버에 연결하지 못했어요. 잠시 후 다시 눌러 보세요';
+  if(code === 'aborted') return '';
+  return '음성 인식을 못 했어요. 다시 눌러 보세요';
+}
+function abortListening(){
+  var r = rec;
+  rec = null;
+  recErrored = false;
+  if(r){
+    r.onstart = r.onresult = r.onerror = r.onend = null;
+    try{ r.abort(); }catch(e){}
+    try{ r.stop(); }catch(e){}
+  }
+  if(listening) setMicUI(false);
+}
+function onMicClick(){
+  if(state.phase !== 'play') return;
+  if(rec){ try{ rec.stop(); }catch(e){} return; }   /* 다시 누르면 정지 */
+  if(!SR){
+    showMicMsg(MIC_UNSUPPORTED, true);
+    return;
+  }
+  var r;
+  try{ r = new SR(); }catch(e){ showMicMsg('음성 인식을 시작하지 못했어요. 다시 눌러 보세요', true); return; }
+  rec = r;
+  recErrored = false;
+  r.lang = 'ko-KR';
+  r.interimResults = true;
+  r.maxAlternatives = 1;
+  r.continuous = false;
+  r.onstart = function(){ if(rec === r) setMicUI(true); };
+  r.onresult = function(ev){
+    if(rec !== r) return;
+    var txt = '';
+    try{
+      for(var i=0;i<ev.results.length;i++){ txt += ev.results[i][0].transcript; }
+    }catch(e){}
+    txt = cleanTranscript(txt);
+    if(txt){
+      ansInput.value = txt;
+      submitBtn.classList.remove('ready');
+      showMicMsg('듣고 있어요…', false);
+    }
+  };
+  r.onerror = function(ev){
+    if(rec !== r) return;
+    var code = (ev && ev.error) ? ev.error : '';
+    if(code === 'aborted'){ setMicUI(false); return; }
+    recErrored = true;
+    setMicUI(false);
+    var hint = micErrorHint(code);
+    if(hint) showMicMsg(hint, true);
+  };
+  r.onend = function(){
+    if(rec !== r) return;
+    rec = null;
+    setMicUI(false);
+    if(state.phase !== 'play') return;
+    if(recErrored){ recErrored = false; return; }
+    var v = ansInput.value.trim();
+    if(v){
+      submitBtn.classList.add('ready');
+      showMicMsg(MIC_READY_MSG, false);
+    }else if(!micMsg.textContent){
+      showMicMsg('소리가 안 들렸어요. 다시 눌러 보세요', true);
+    }
+  };
+  showMicMsg('', false);
+  submitBtn.classList.remove('ready');
+  setMicUI(true);
+  try{
+    r.start();
+  }catch(e){
+    rec = null;
+    setMicUI(false);
+    showMicMsg('음성 인식을 시작하지 못했어요. 다시 눌러 보세요', true);
+    return;
+  }
+  onTypingActivity();   /* same one-time +10초 연장! as typing */
+}
+
 /* ── events ── */
 document.addEventListener('pointerdown', function(){ unlockAudio(); }, { once:true, passive:true });
 
@@ -1294,6 +1556,7 @@ doneResetBtn.addEventListener('click', function(){ seen.clear(); write(KEYS.seen
 doneHomeBtn.addEventListener('click', goHome);
 
 submitBtn.addEventListener('click', submitAnswer);
+micBtn.addEventListener('click', onMicClick);
 nextBtn.addEventListener('click', function(){ unlockAudio(); nextQuestion(); });
 retryBtn.addEventListener('click', startGame);
 wrongHomeBtn.addEventListener('click', goHome);
@@ -1321,6 +1584,7 @@ ansInput.addEventListener('keydown', function(e){
 /* pause the countdown while the page is hidden */
 document.addEventListener('visibilitychange', function(){
   if(document.hidden){
+    abortListening();
     if(state.phase === 'play' && !state.hiddenAt){
       state.hiddenAt = performance.now();
       cancelAnimationFrame(state.raf);
@@ -1340,6 +1604,12 @@ showScreen('home');
 
 /* exposed for automated checks */
 window.__ajae = { TOTAL: TOTAL, matches: matches, normAnswer: normAnswer, state: state, remainingCount: remainingCount, flaggedCount: function(){ return flagged.size; }, PAGE_URL: PAGE_URL };
+window.__ajae.checkAnswer = checkAnswer;
+window.__ajae.jamoSimilarity = jamoSimilarity;
+window.__ajae.jamoSlots = jamoSlots;
+window.__ajae.fuzzyThresholds = { two: JAMO_THRESH_2, three: JAMO_THRESH_3 };
+window.__ajae.isListening = function(){ return listening; };
+window.__ajae.recActive = function(){ return !!rec; };
 })();
 </script>
 </body>
