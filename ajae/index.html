@@ -423,6 +423,61 @@ body{
 .mic-msg{ margin:0 2px 6px; font-size:14.5px; font-weight:800; color:var(--blue-dk); line-height:1.35; text-align:center; }
 .mic-msg:empty{ display:none; }
 .mic-msg.err{ color:var(--red-dk); }
+.mic-ext-link{
+  display:flex; align-items:center; justify-content:center;
+  min-height:48px;
+  margin:0 2px 8px;
+  padding:8px 14px;
+  font-family:var(--jua);
+  font-weight:400;
+  font-size:19px;
+  line-height:1.25;
+  text-align:center;
+  text-decoration:none;
+  color:var(--cream);
+  background:var(--blue);
+  border:3px solid var(--ink);
+  border-radius:14px;
+  box-shadow:0 4px 0 var(--ink);
+}
+.mic-ext-link:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--ink); }
+.mic-ext-link:focus-visible{ outline:4px solid var(--blue); outline-offset:2px; }
+
+/* ── KakaoTalk in-app browser: one-tap jump to Chrome/Safari ── */
+.kakao-banner{
+  margin:0 0 10px;
+  padding:12px 12px 14px;
+  text-align:center;
+  background:#FFE93B;
+  border:4px solid var(--ink);
+  border-radius:18px;
+  box-shadow:0 5px 0 rgba(35,28,61,.55);
+}
+.kakao-banner .kakao-title{
+  margin:0 0 10px;
+  font-family:var(--jua);
+  font-weight:400;
+  font-size:23px;
+  line-height:1.25;
+  color:var(--ink);
+}
+.kakao-open{
+  display:flex; align-items:center; justify-content:center;
+  min-height:60px;
+  padding:8px 14px;
+  font-family:var(--jua);
+  font-weight:400;
+  font-size:25px;
+  line-height:1.2;
+  text-decoration:none;
+  color:var(--cream);
+  background:var(--red);
+  border:3px solid var(--ink);
+  border-radius:16px;
+  box-shadow:0 5px 0 var(--ink);
+}
+.kakao-open:active{ transform:translateY(4px); box-shadow:0 1px 0 var(--ink); }
+.kakao-open:focus-visible{ outline:4px solid var(--blue); outline-offset:2px; }
 
 /* ── result cards ── */
 .result-card{
@@ -439,11 +494,13 @@ body{
   min-width:0;
 }
 .result-good{ background:radial-gradient(circle at 50% 0%, #FFF1B8 0%, var(--card) 62%); animation:goodflash .8s ease both; }
+.result-good.is-pass{ background:radial-gradient(circle at 50% 0%, #DCEBFF 0%, var(--card) 62%); animation:none; }
 @keyframes goodflash{ 0%{ box-shadow:0 0 0 0 rgba(255,215,94,.95), 0 7px 0 rgba(35,28,61,.6); } 100%{ box-shadow:0 0 0 26px rgba(255,215,94,0), 0 7px 0 rgba(35,28,61,.6); } }
 .result-bad{ animation:badshake .42s ease both; }
 @keyframes badshake{ 0%,100%{ transform:translateX(0); } 15%{ transform:translateX(-9px) rotate(-.6deg); } 35%{ transform:translateX(9px) rotate(.6deg); } 55%{ transform:translateX(-6px); } 75%{ transform:translateX(5px); } }
 .result-big{ margin:2px 0 0; font-family:var(--jua); font-weight:400; font-size:64px; line-height:1.1; letter-spacing:-1px; }
 .result-big.good{ color:var(--red); text-shadow:3px 3px 0 var(--gold); }
+.result-big.pass{ font-size:50px; color:var(--blue-dk); text-shadow:3px 3px 0 var(--gold); }
 .result-big.bad{ color:var(--blue); text-shadow:3px 3px 0 var(--gold); }
 .result-big.done{ font-size:46px; color:var(--ink); }
 .result-sub{ margin:0; font-family:var(--jua); font-size:23px; color:var(--ink); }
@@ -461,8 +518,11 @@ body{
   line-height:1.35;
 }
 .result-streak{ margin:2px 0 6px; font-family:var(--dohyeon); font-weight:400; font-size:34px; color:var(--red); line-height:1.15; }
+.result-streak.is-pass{ font-size:26px; color:var(--blue-dk); }
 .auto-bar{ width:100%; height:8px; background:rgba(35,28,61,.14); border-radius:6px; overflow:hidden; margin-top:2px; }
 .auto-bar > div{ height:100%; width:100%; background:var(--green); border-radius:6px; }
+.pass-hint{ margin:2px 0 0; font-size:13.5px; font-weight:700; color:var(--ink-2); opacity:.85; text-align:center; line-height:1.35; }
+.pass-hint b{ color:var(--blue-dk); }
 .answer-reveal{ margin:4px 0 0; font-size:18px; font-weight:700; color:var(--ink-2); }
 .answer-reveal b{ display:inline-block; font-family:var(--jua); font-weight:400; font-size:34px; line-height:1.3; color:var(--ink); background:var(--gold); border:3px solid var(--ink); border-radius:14px; padding:2px 16px; margin-top:4px; }
 .your-answer{ margin:0; font-size:17px; font-weight:700; color:var(--ink-2); }
@@ -600,6 +660,10 @@ body{
 </head>
 <body>
 <div class="stage">
+  <div class="kakao-banner" id="kakaoBanner" role="note" hidden>
+    <p class="kakao-title">카톡 안에서는 마이크가 안 될 수 있어요!</p>
+    <a class="kakao-open" id="kakaoOpenLink" href="https://ds3cizg7-commits.github.io/-/ajae/?ext=1">크롬 / 외부 브라우저로 열기</a>
+  </div>
   <div class="creator-top" id="creatorTop" role="note" aria-label="만든 사람">
     <span class="ct-label">만든 사람:</span>
     <strong class="ct-name">왕암동 척척박사 김무섭</strong>
@@ -664,25 +728,27 @@ body{
            of the screen) never hides it. -->
       <button id="micBtn" class="mic-btn" type="button" aria-pressed="false">🎤 말로 답하기</button>
       <p class="mic-msg" id="micMsg" role="status" aria-live="polite"></p>
+      <a class="mic-ext-link" id="micExtLink" href="https://ds3cizg7-commits.github.io/-/ajae/" hidden>크롬으로 열기 (말로 답하기 OK)</a>
       <div class="answer-row">
         <input id="ansInput" class="ans-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="답을 입력하세요" aria-label="답 입력">
         <button id="submitBtn" class="btn btn-primary btn-answer" type="button">확인</button>
       </div>
+      <p class="pass-hint">생각 안 나면 빈 칸에서 <b>확인</b> → 정답 보고 바로 패스</p>
       <p class="input-msg" id="playFlagMsg" role="status" aria-live="polite"></p>
     </div>
   </main>
 
-  <!-- ───── CORRECT ───── -->
+  <!-- ───── CORRECT / PASS ───── -->
   <main id="screen-correct" class="screen">
-    <div class="result-card result-good">
-      <p class="result-big good">딩동댕!</p>
-      <p class="result-sub">정답!</p>
+    <div class="result-card result-good" id="correctCard">
+      <p class="result-big good" id="correctBig">딩동댕!</p>
+      <p class="result-sub" id="correctSub">정답!</p>
       <p class="result-q" id="correctQ"></p>
       <p class="result-a" id="correctA"></p>
       <p class="fuzzy-note" id="correctFuzzy" hidden></p>
       <p class="result-streak" id="correctStreak">1연승!</p>
       <button id="nextBtn" class="btn btn-primary btn-xl" type="button">다음 문제 →</button>
-      <div class="auto-bar" aria-hidden="true"><div id="autoFill"></div></div>
+      <div class="auto-bar" id="autoBar" aria-hidden="true"><div id="autoFill"></div></div>
       <div class="flag-row">
         <button id="correctFlagBtn" class="mini-flag" type="button">이 문제 이상해요</button>
         <p class="input-msg" id="correctFlagMsg" role="status" aria-live="polite"></p>
@@ -987,7 +1053,7 @@ var todayBest = (readRaw(KEYS.todayDate) === todayKey) ? readCount(KEYS.todayBes
 /* ── runtime state ── */
 var state = {
   screen: 'home',
-  phase: 'idle',       /* idle | play | correct | wrong */
+  phase: 'idle',       /* idle | play | correct | pass | wrong */
   streak: 0,
   current: null,
   questionNo: 0,
@@ -1010,7 +1076,8 @@ var startBtn = $('startBtn'), resetSeenBtn = $('resetSeenBtn');
 var playStreak = $('playStreak'), playToday = $('playToday'), playRemain = $('playRemain');
 var timerWrap = $('timerWrap'), timerNum = $('timerNum'), timerFill = $('timerFill'), bonusToast = $('bonusToast');
 var qnum = $('qnum'), qtext = $('qtext'), ansInput = $('ansInput'), submitBtn = $('submitBtn'), playFlagBtn = $('playFlagBtn'), playFlagMsg = $('playFlagMsg');
-var micBtn = $('micBtn'), micMsg = $('micMsg');
+var micBtn = $('micBtn'), micMsg = $('micMsg'), micExtLink = $('micExtLink'), kakaoBanner = $('kakaoBanner'), kakaoOpenLink = $('kakaoOpenLink');
+var correctCard = $('correctCard'), correctBig = $('correctBig'), correctSub = $('correctSub'), autoBar = $('autoBar');
 var correctQ = $('correctQ'), correctA = $('correctA'), correctFuzzy = $('correctFuzzy'), correctStreak = $('correctStreak'), nextBtn = $('nextBtn'), autoFill = $('autoFill'), correctFlagBtn = $('correctFlagBtn'), correctFlagMsg = $('correctFlagMsg');
 var wrongCard = $('wrongCard'), wrongBig = $('wrongBig'), wrongCause = $('wrongCause'), wrongQ = $('wrongQ'), wrongA = $('wrongA'), wrongYours = $('wrongYours'), wrongCheer = $('wrongCheer');
 var wrongFinal = $('wrongFinal'), wrongToday = $('wrongToday'), wrongBest = $('wrongBest'), retryBtn = $('retryBtn'), wrongHomeBtn = $('wrongHomeBtn'), wrongFlagBtn = $('wrongFlagBtn'), wrongFlagMsg = $('wrongFlagMsg'), wrongFlagLink = $('wrongFlagLink');
@@ -1282,6 +1349,7 @@ function nextQuestion(){
   ansInput.classList.remove('shake');
   micMsg.textContent = '';
   micMsg.classList.remove('err');
+  micExtLink.hidden = true;
   submitBtn.classList.remove('ready');
   playFlagMsg.textContent = '';
   playFlagMsg.classList.remove('ok');
@@ -1306,18 +1374,39 @@ function submitAnswer(){
   abortListening();
   var raw = ansInput.value.trim();
   if(raw.length === 0){
-    playFlagMsg.textContent = '답을 입력해 주세요';
-    playFlagMsg.classList.remove('ok');
-    ansInput.classList.remove('shake');
-    void ansInput.offsetWidth;
-    ansInput.classList.add('shake');
-    window.setTimeout(function(){ ansInput.classList.remove('shake'); }, 360);
-    try{ ansInput.focus(); }catch(e){}
+    handlePass();
     return;
   }
   var res = checkAnswer(raw, state.current);
   if(res.ok) handleCorrect(res.fuzzy);
   else handleWrong(raw);
+}
+/* empty confirm = learning pass: show the answer, keep the streak, no auto-advance */
+function handlePass(){
+  if(state.phase !== 'play' || !state.current) return;
+  unlockAudio();
+  abortListening();
+  cancelAnimationFrame(state.raf);
+  clearAuto();
+  state.phase = 'pass';
+
+  correctCard.classList.add('is-pass');
+  correctBig.className = 'result-big pass';
+  correctBig.textContent = '정답 공개!';
+  correctSub.textContent = '패스 · 다음엔 꼭 맞혀 봐요';
+  correctQ.textContent = state.current.q;
+  correctA.textContent = state.current.a;
+  correctFuzzy.hidden = true;
+  correctFuzzy.textContent = '';
+  correctStreak.classList.add('is-pass');
+  correctStreak.textContent = state.streak > 0 ? (state.streak + '연승 유지!') : '연승 유지 중 · 학습 모드';
+  autoBar.hidden = true;
+  autoFill.style.width = '0%';
+  correctFlagMsg.textContent = '';
+  correctFlagMsg.classList.remove('ok');
+  resetFlagButton(correctFlagBtn, correctFlagMsg);
+  refreshCounts();
+  showScreen('correct');
 }
 function handleCorrect(fuzzy){
   unlockAudio();
@@ -1327,6 +1416,13 @@ function handleCorrect(fuzzy){
   state.streak++;
   updateBest(state.streak);
   sndDing();
+
+  correctCard.classList.remove('is-pass');
+  correctBig.className = 'result-big good';
+  correctBig.textContent = '딩동댕!';
+  correctSub.textContent = '정답!';
+  correctStreak.classList.remove('is-pass');
+  autoBar.hidden = false;
 
   correctQ.textContent = state.current.q;
   correctA.textContent = state.current.a;
@@ -1458,8 +1554,8 @@ function flagCurrent(btn, msgEl){
   renderFlagLink(wrongFlagLink);
   renderFlagLink(doneFlagLink);
   refreshCounts();
-  /* on the correct screen, hold the transition so the note can be read */
-  if(state.phase === 'correct'){
+  /* on the correct/pass screen, hold the transition so the note can be read */
+  if(state.phase === 'correct' || state.phase === 'pass'){
     clearAuto();
     autoFill.style.width = '0%';
   }
@@ -1499,6 +1595,56 @@ var MIC_IDLE_TEXT = '🎤 말로 답하기';
 var MIC_LISTEN_TEXT = '듣는 중… (다시 누르면 정지)';
 var MIC_UNSUPPORTED = "이 화면에선 음성 인식이 안 돼요. 크롬·사파리로 열면 '말로 답하기'가 돼요!";
 var MIC_READY_MSG = '들었어요! 확인 버튼을 눌러 주세요';
+/* ── environment: Pickle mini-app WebView vs the public GitHub Pages copy vs KakaoTalk in-app browser ──
+   Pickle's mini-app WebView never grants the button microphone (not-allowed / service-not-allowed), so asking
+   the user to "allow microphone permission" there is misleading. The public copy lives on
+   ds3cizg7-commits.github.io; anything else (Pickle WebView, a view-only link) is the restricted mini-app
+   context and points to the keyboard mic + the public page in Chrome. localhost/file count as a normal browser. */
+var PUBLIC_HOST = 'ds3cizg7-commits.github.io';
+var PUBLIC_URL = 'https://ds3cizg7-commits.github.io/-/ajae/';
+var IS_PUBLIC_HOST = (location.hostname === PUBLIC_HOST);
+var IS_LOCAL_HOST = (location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+var IS_MINIAPP = !IS_PUBLIC_HOST && !IS_LOCAL_HOST;
+var IS_KAKAO = /KAKAOTALK/i.test(navigator.userAgent || '');
+var MIC_MINIAPP_MSG = '이 화면(미니앱)에선 버튼 마이크가 막혀 있어요. 입력칸의 키보드 마이크를 쓰시거나, 아래에서 크롬으로 여세요!';
+var MIC_PERM_MSG = '마이크 권한이 차단돼 있어요. 주소창 왼쪽 아이콘에서 마이크를 허용해 주세요!';
+var MIC_KAKAO_MSG = '카톡 안에선 마이크가 막혀요. 맨 위 [크롬/사파리로 열기] 버튼을 눌러 주세요!';
+function micBlockedText(){
+  if(IS_MINIAPP) return MIC_MINIAPP_MSG;
+  if(IS_KAKAO) return MIC_KAKAO_MSG;
+  return MIC_PERM_MSG;
+}
+function showMicBlocked(){
+  showMicMsg(micBlockedText(), true);
+  if(IS_MINIAPP) micExtLink.hidden = false;
+}
+/* ── KakaoTalk in-app browser escape ──
+   KakaoTalk's built-in browser blocks speech recognition. A big top banner jumps to Chrome/Safari through
+   KakaoTalk's official openExternal scheme: one automatic attempt, then the button stays as the fallback.
+   ?ext=1 or the sessionStorage flag stops the redirect from looping if KakaoTalk ignores it. */
+function kakaoTargetUrl(){
+  try{
+    var u = new URL(location.href);
+    u.searchParams.set('ext', '1');
+    return u.toString();
+  }catch(e){ return PUBLIC_URL + '?ext=1'; }
+}
+function initKakaoEscape(){
+  if(!IS_KAKAO || IS_MINIAPP) return;
+  var target = kakaoTargetUrl();
+  var openHref = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(target);
+  kakaoOpenLink.setAttribute('href', openHref);
+  kakaoBanner.hidden = false;
+  var viaParam = false;
+  try{ viaParam = new URL(location.href).searchParams.get('ext') === '1'; }catch(e){}
+  var viaFlag = false;
+  try{ viaFlag = (sessionStorage.getItem('ajae_kakao_ext') === '1'); }catch(e){}
+  if(viaParam || viaFlag) return;   /* already tried once — no loop */
+  try{ sessionStorage.setItem('ajae_kakao_ext', '1'); }catch(e){}
+  window.setTimeout(function(){
+    try{ location.href = openHref; }catch(e){}
+  }, 350);
+}
 function setMicUI(on){
   listening = !!on;
   micBtn.classList.toggle('listening', !!on);
@@ -1513,7 +1659,6 @@ function cleanTranscript(t){
   return String(t == null ? '' : t).replace(/\s+/g, ' ').trim().replace(/[\s.!?,~"'\u201C\u201D\u2018\u2019]+$/g, '');
 }
 function micErrorHint(code){
-  if(code === 'not-allowed' || code === 'service-not-allowed') return '마이크 권한을 허용해 주세요';
   if(code === 'no-speech') return '소리가 안 들렸어요. 다시 눌러 보세요';
   if(code === 'audio-capture') return '마이크를 찾을 수 없어요. 마이크를 확인해 주세요';
   if(code === 'network') return '음성 인식 서버에 연결하지 못했어요. 잠시 후 다시 눌러 보세요';
@@ -1535,7 +1680,8 @@ function onMicClick(){
   if(state.phase !== 'play') return;
   if(rec){ try{ rec.stop(); }catch(e){} return; }   /* 다시 누르면 정지 */
   if(!SR){
-    showMicMsg(MIC_UNSUPPORTED, true);
+    if(IS_MINIAPP || IS_KAKAO) showMicBlocked();
+    else showMicMsg(MIC_UNSUPPORTED, true);
     return;
   }
   var r;
@@ -1566,6 +1712,7 @@ function onMicClick(){
     if(code === 'aborted'){ setMicUI(false); return; }
     recErrored = true;
     setMicUI(false);
+    if(code === 'not-allowed' || code === 'service-not-allowed'){ showMicBlocked(); return; }
     var hint = micErrorHint(code);
     if(hint) showMicMsg(hint, true);
   };
@@ -1668,6 +1815,7 @@ document.addEventListener('visibilitychange', function(){
 
 /* ── init (read only, no writes) ── */
 $('signSub').textContent = '검증 알짜 ' + TOTAL + '개 · 1,000개까지 계속 업데이트';
+initKakaoEscape();
 refreshSoundBtn();
 refreshHome();
 showScreen('home');
@@ -1683,6 +1831,8 @@ window.__ajae.recActive = function(){ return !!rec; };
 window.__ajae.validIds = validIds;
 window.__ajae.flaggedValidCount = function(){ return validIds(flagged).length; };
 window.__ajae.seenValidCount = function(){ return validIds(seen).length; };
+window.__ajae.env = { IS_MINIAPP: IS_MINIAPP, IS_KAKAO: IS_KAKAO, IS_PUBLIC_HOST: IS_PUBLIC_HOST, IS_LOCAL_HOST: IS_LOCAL_HOST };
+window.__ajae.micBlockedText = micBlockedText;
 })();
 </script>
 </body>
